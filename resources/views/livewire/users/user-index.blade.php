@@ -41,47 +41,47 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                    <tr class="bg-[#18222c] text-white text-[10px] font-bold uppercase tracking-wider">
-                        <th class="py-2.5 px-3.5">Nama & Username</th>
-                        <th class="py-2.5 px-3.5">Email</th>
-                        <th class="py-2.5 px-3.5">Peran (Role)</th>
-                        <th class="py-2.5 px-3.5 text-center">Status</th>
-                        <th class="py-2.5 px-3.5 text-right">Aksi</th>
+                    <tr class="bg-[#0e3f32] text-white text-xs font-bold uppercase tracking-wider">
+                        <th class="py-3 px-3.5">Nama & Username</th>
+                        <th class="py-3 px-3.5">Email</th>
+                        <th class="py-3 px-3.5">Peran (Role)</th>
+                        <th class="py-3 px-3.5 text-center">Status</th>
+                        <th class="py-3 px-3.5 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($users as $user)
                         <tr class="hover:bg-slate-50/70 transition-colors {{ ! $user->is_active ? 'opacity-60 bg-slate-50/40' : '' }}">
-                            <td class="py-2.5 px-3.5">
+                            <td class="py-3 px-3.5">
                                 <div class="flex items-center gap-2.5">
-                                    <div class="w-7 h-7 rounded-full bg-[#0e3f32]/10 text-[#0e3f32] font-black flex items-center justify-center text-[10px] shrink-0 border border-[#0e3f32]/20">
+                                    <div class="w-8 h-8 rounded-full bg-[#0e3f32]/10 text-[#0e3f32] font-bold flex items-center justify-center text-xs shrink-0 border border-[#0e3f32]/20">
                                         {{ strtoupper(substr($user->name, 0, 2)) }}
                                     </div>
                                     <div>
                                         <div class="font-bold text-slate-900 flex items-center gap-1.5 text-xs">
                                             <span>{{ $user->name }}</span>
                                             @if($user->id === auth()->id())
-                                                <span class="text-[9px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-1 py-0.2 rounded-full font-bold">Saya</span>
+                                                <span class="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.2 rounded-full font-bold">Saya</span>
                                             @endif
                                         </div>
-                                        <div class="text-[10px] text-slate-400 font-mono"><span>@</span>{{ $user->username }}</div>
+                                        <div class="text-xs text-slate-400 font-mono"><span>@</span>{{ $user->username }}</div>
                                     </div>
                                 </div>
                             </td>
-                            <td class="py-2.5 px-3.5 text-slate-600 font-medium">
+                            <td class="py-3 px-3.5 text-slate-600 font-medium">
                                 {{ $user->email ?? '-' }}
                             </td>
-                            <td class="py-2.5 px-3.5">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider
+                            <td class="py-3 px-3.5">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider
                                     {{ $user->isAdmin() ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-slate-100 text-slate-700 border border-slate-200' }}">
                                     {{ $user->role }}
                                 </span>
                             </td>
-                            <td class="py-2.5 px-3.5 text-center">
+                            <td class="py-3 px-3.5 text-center">
                                 <button type="button" 
                                         wire:click="toggleActive({{ $user->id }})"
                                         {{ $user->id === auth()->id() ? 'disabled' : '' }}
-                                        class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-bold transition-colors
+                                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors
                                             {{ $user->is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100' : 'bg-slate-100 text-slate-500 border border-slate-200 hover:bg-slate-200' }}
                                             {{ $user->id === auth()->id() ? 'cursor-default' : '' }}">
                                     <span class="w-1.5 h-1.5 rounded-full {{ $user->is_active ? 'bg-emerald-500' : 'bg-slate-400' }}"></span>

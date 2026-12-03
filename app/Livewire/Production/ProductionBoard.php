@@ -6,6 +6,7 @@ use App\Models\Transaction;
 use App\Services\ProductionService;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 
 #[Layout('components.layouts.app')]
@@ -15,6 +16,9 @@ class ProductionBoard extends Component
     public string $search = '';
 
     public bool $onlyOverdue = false;
+
+    #[Url(as: 'view')]
+    public string $viewMode = 'kanban'; // 'kanban' | 'vertical'
 
     // Status Update Modal State
     public bool $showStatusModal = false;
@@ -26,6 +30,11 @@ class ProductionBoard extends Component
     public string $newStatus = '';
 
     public string $statusNotes = '';
+
+    public function setViewMode(string $mode): void
+    {
+        $this->viewMode = in_array($mode, ['kanban', 'vertical'], true) ? $mode : 'kanban';
+    }
 
     public function openStatusModal(int $transactionId): void
     {

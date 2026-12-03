@@ -10,7 +10,7 @@
                 <button wire:click="openCreateModal" 
                         class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0e3f32] hover:bg-[#124b3c] text-white font-bold text-xs rounded-2xl shadow-md shadow-[#0e3f32]/20 transition-all active:scale-98 cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                    <span>+ Tambah Item Baru</span>
+                    <span>Tambah Item Baru</span>
                 </button>
             </div>
         @else
@@ -49,14 +49,14 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                    <tr class="bg-[#18222c] text-white text-[10px] font-extrabold uppercase tracking-wider">
-                        <th class="py-2.5 px-3 sm:px-3.5">Kode Item</th>
-                        <th class="py-2.5 px-3 sm:px-3.5">Nama Produk / Jasa</th>
-                        <th class="py-2.5 px-3 sm:px-3.5">Kategori</th>
-                        <th class="py-2.5 px-3 sm:px-3.5 text-right">Harga Default (Rp)</th>
-                        <th class="py-2.5 px-3 sm:px-3.5 text-center">Status</th>
+                    <tr class="bg-[#0e3f32] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                        <th class="py-3 px-3 sm:px-3.5">Kode Item</th>
+                        <th class="py-3 px-3 sm:px-3.5">Nama Produk / Jasa</th>
+                        <th class="py-3 px-3 sm:px-3.5">Kategori</th>
+                        <th class="py-3 px-3 sm:px-3.5 text-right">Harga Default (Rp)</th>
+                        <th class="py-3 px-3 sm:px-3.5 text-center">Status</th>
                         @if(auth()->user()->isAdmin())
-                            <th class="py-2.5 px-3 sm:px-3.5 text-right">Aksi</th>
+                            <th class="py-3 px-3 sm:px-3.5 text-right">Aksi</th>
                         @endif
                     </tr>
                 </thead>

@@ -69,6 +69,20 @@ class CustomerSeeder extends Seeder
                 'alamat' => 'Jl. Rajawali No. 22, Kartasura',
                 'email' => 'rejekilancarmotor@gmail.com',
             ],
+            [
+                'no_customer' => 'CUST-0009',
+                'nama' => 'Pondok Pesantren Al-Barokah Karanganyar',
+                'no_hp' => '081223344556',
+                'alamat' => 'Jl. Lawu Timur No. 45, Tasikmadu, Karanganyar',
+                'email' => 'pesantren.albarokah@gmail.com',
+            ],
+            [
+                'no_customer' => 'CUST-0010',
+                'nama' => 'Ikatan Alumni SMAN 1 Surakarta (IKASMANSA)',
+                'no_hp' => '087788990011',
+                'alamat' => 'Jl. Monginsidi No. 40, Surakarta',
+                'email' => 'alumni.smansa1solo@gmail.com',
+            ],
         ];
 
         foreach ($customers as $cust) {

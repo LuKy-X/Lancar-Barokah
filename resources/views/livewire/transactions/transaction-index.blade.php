@@ -9,7 +9,7 @@
             <a href="{{ route('transactions.create') }}" 
                class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0e3f32] hover:bg-[#124b3c] text-white font-bold text-xs rounded-2xl shadow-md shadow-[#0e3f32]/20 transition-all active:scale-98">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                <span>+ Buat Order Baru</span>
+                <span>Buat Order Baru</span>
             </a>
         </div>
     </div>
@@ -78,71 +78,71 @@
         </div>
     </div>
 
-    <!-- Transactions Table (Bankio Dark Header Bar Style) -->
+    <!-- Transactions Table (Harmonized Brand Styling) -->
     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                    <tr class="bg-[#18222c] text-white text-[10px] font-extrabold uppercase tracking-wider">
-                        <th class="py-2.5 px-3 sm:px-3.5">Invoice</th>
-                        <th class="py-2.5 px-3 sm:px-3.5">Pelanggan</th>
-                        <th class="py-2.5 px-3 sm:px-3.5">Tanggal & Deadline</th>
-                        <th class="py-2.5 px-3 sm:px-3.5 text-center">Produksi</th>
-                        <th class="py-2.5 px-3 sm:px-3.5 text-center">Pembayaran</th>
-                        <th class="py-2.5 px-3 sm:px-3.5 text-right">Tagihan</th>
-                        <th class="py-2.5 px-3 sm:px-3.5 text-right">Aksi</th>
+                    <tr class="bg-[#0e3f32] text-white text-xs font-bold uppercase tracking-wider">
+                        <th class="py-3 px-3 sm:px-3.5">Invoice</th>
+                        <th class="py-3 px-3 sm:px-3.5">Pelanggan</th>
+                        <th class="py-3 px-3 sm:px-3.5">Tanggal & Deadline</th>
+                        <th class="py-3 px-3 sm:px-3.5 text-center">Produksi</th>
+                        <th class="py-3 px-3 sm:px-3.5 text-center">Pembayaran</th>
+                        <th class="py-3 px-3 sm:px-3.5 text-right">Tagihan</th>
+                        <th class="py-3 px-3 sm:px-3.5 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-slate-700">
                     @forelse($transactions as $trans)
                         <tr class="hover:bg-slate-50/70 transition-colors">
-                            <td class="py-2.5 px-3 sm:px-3.5 font-mono">
-                                <a href="{{ route('transactions.detail', $trans) }}" class="font-extrabold text-[#0e3f32] hover:underline block text-xs">
+                            <td class="py-3 px-3 sm:px-3.5 font-mono">
+                                <a href="{{ route('transactions.detail', $trans) }}" class="font-bold text-[#0e3f32] hover:underline block text-xs">
                                     {{ $trans->invoice_no }}
                                 </a>
-                                <div class="text-[10px] text-slate-400 font-sans font-normal">
+                                <div class="text-xs text-slate-400 font-sans font-normal">
                                     {{ $trans->details->count() }} baris item
                                 </div>
                             </td>
-                            <td class="py-2.5 px-3 sm:px-3.5">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-6 h-6 rounded-full bg-slate-100 text-[#0e3f32] font-black text-[9px] flex items-center justify-center shrink-0">
+                            <td class="py-3 px-3 sm:px-3.5">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-7 h-7 rounded-full bg-slate-100 text-[#0e3f32] font-bold text-xs flex items-center justify-center shrink-0">
                                         {{ strtoupper(substr($trans->customer->nama ?? 'C', 0, 2)) }}
                                     </div>
                                     <div>
                                         <div class="font-bold text-slate-900 text-xs">{{ $trans->customer->nama ?? '-' }}</div>
-                                        <div class="text-[10px] text-slate-400 font-mono">{{ $trans->customer->no_hp ?? '-' }}</div>
+                                        <div class="text-xs text-slate-400 font-mono">{{ $trans->customer->no_hp ?? '-' }}</div>
                                     </div>
                                 </div>
                             </td>
                             <td class="py-2.5 px-3 sm:px-3.5 text-xs">
                                 <div class="font-bold text-slate-800">{{ $trans->tanggal_transaksi->format('d/m/Y') }}</div>
-                                <div class="flex items-center gap-1 mt-0.5">
-                                    <span class="text-slate-400 text-[10px]">DL: {{ $trans->deadline->format('d/m/Y') }}</span>
+                                <div class="flex items-center gap-1.5 mt-0.5">
+                                    <span class="text-slate-400 text-xs">DL: {{ $trans->deadline->format('d/m/Y') }}</span>
                                     @if($trans->is_overdue)
-                                        <span class="px-1 py-0.2 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[8px] animate-pulse">
-                                            TERLAMBAT
+                                        <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs animate-pulse">
+                                            Terlambat
                                         </span>
                                     @elseif($trans->is_deadline_near)
-                                        <span class="px-1 py-0.2 rounded bg-amber-50 text-amber-700 border border-amber-200 font-bold text-[8px]">
-                                            MEPET
+                                        <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold text-xs">
+                                            Mepet
                                         </span>
                                     @endif
                                 </div>
                             </td>
                             <td class="py-2.5 px-3 sm:px-3.5 text-center">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider
                                     @if($trans->status_produksi === 'cutting') bg-slate-100 text-slate-800
-                                    @elseif($trans->status_produksi === 'jahit') bg-amber-50 text-amber-800
-                                    @elseif($trans->status_produksi === 'printing') bg-[#0e3f32] text-white
-                                    @elseif($trans->status_produksi === 'packing') bg-teal-50 text-teal-800
-                                    @elseif($trans->status_produksi === 'selesai') bg-emerald-50 text-emerald-800
+                                    @elseif($trans->status_produksi === 'jahit') bg-purple-100 text-purple-900
+                                    @elseif($trans->status_produksi === 'printing') bg-[#0e3f32] text-white shadow-2xs
+                                    @elseif($trans->status_produksi === 'packing') bg-amber-100 text-amber-900
+                                    @elseif($trans->status_produksi === 'selesai') bg-emerald-100 text-emerald-900
                                     @endif">
                                     {{ $trans->status_produksi }}
                                 </span>
                             </td>
                             <td class="py-2.5 px-3 sm:px-3.5 text-center">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider
                                     @if($trans->status_pembayaran === 'lunas') bg-emerald-50 text-emerald-800 border border-emerald-200
                                     @elseif($trans->status_pembayaran === 'dp') bg-amber-50 text-amber-800 border border-amber-200
                                     @elseif($trans->status_pembayaran === 'cicilan') bg-blue-50 text-blue-800 border border-blue-200
@@ -151,7 +151,7 @@
                                     {{ str_replace('_', ' ', $trans->status_pembayaran) }}
                                 </span>
                                 @if($trans->status_pembayaran !== 'lunas')
-                                    <div class="text-[9px] text-slate-400 font-mono mt-0.5">
+                                    <div class="text-xs text-slate-500 font-mono mt-0.5 font-medium">
                                         Sisa: Rp {{ number_format($trans->sisa_tagihan, 0, ',', '.') }}
                                     </div>
                                 @endif
@@ -161,6 +161,16 @@
                             </td>
                             <td class="py-2.5 px-3 sm:px-3.5 text-right">
                                 <div class="inline-flex items-center gap-1">
+                                    @if(!empty($trans->customer?->no_hp))
+                                        @php
+                                            $waPhone = preg_replace('/^0/', '62', preg_replace('/[^0-9]/', '', $trans->customer->no_hp));
+                                            $currStage = \App\Models\Transaction::STAGE_LABELS[$trans->status_produksi] ?? ucfirst($trans->status_produksi);
+                                            $waMsg = "Halo Kak {$trans->customer->nama}, berikut rincian pesanan di Lancar Barokah:\nNo. Invoice: {$trans->invoice_no}\nStatus: {$currStage}\nBatas Deadline: {$trans->deadline->format('d/m/Y')}\nSisa Tagihan: Rp " . number_format($trans->sisa_tagihan, 0, ',', '.') . "\nTerima kasih!";
+                                        @endphp
+                                        <a href="https://wa.me/{{ $waPhone }}?text={{ rawurlencode($waMsg) }}" target="_blank" title="Kirim WA ke Pelanggan" class="p-1 rounded-lg text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50 transition-colors">
+                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+                                        </a>
+                                    @endif
                                     <a href="{{ route('transactions.detail', $trans) }}" title="Lihat Detail" class="p-1 rounded text-slate-500 hover:text-[#0e3f32] hover:bg-slate-100 transition-colors">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>

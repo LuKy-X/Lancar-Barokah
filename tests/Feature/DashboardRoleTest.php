@@ -133,7 +133,7 @@ class DashboardRoleTest extends TestCase
     {
         Livewire::actingAs($this->petugas)
             ->test(DashboardIndex::class)
-            ->assertSee('✓ Serahkan Barang')
+            ->assertSee('Serahkan Barang')
             ->call('markAsPickedUp', $this->transaction->id)
             ->assertDispatched('toast');
 

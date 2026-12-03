@@ -9,7 +9,7 @@
             <button wire:click="openCreateModal" 
                     class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0e3f32] hover:bg-[#124b3c] text-white font-bold text-xs rounded-2xl shadow-md shadow-[#0e3f32]/20 transition-all active:scale-98 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                <span>+ Tambah Pelanggan Baru</span>
+                <span>Tambah Pelanggan Baru</span>
             </button>
         </div>
     </div>
@@ -35,12 +35,12 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                    <tr class="bg-[#18222c] text-white text-[10px] font-extrabold uppercase tracking-wider">
-                        <th class="py-2.5 px-3 sm:px-3.5">Nama & No. Pelanggan</th>
-                        <th class="py-2.5 px-3 sm:px-3.5">Kontak / WhatsApp</th>
-                        <th class="py-2.5 px-3 sm:px-3.5">Alamat</th>
-                        <th class="py-2.5 px-3 sm:px-3.5 text-center">Akumulasi Order</th>
-                        <th class="py-2.5 px-3 sm:px-3.5 text-right">Aksi</th>
+                    <tr class="bg-[#0e3f32] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                        <th class="py-3 px-3 sm:px-3.5">Nama & No. Pelanggan</th>
+                        <th class="py-3 px-3 sm:px-3.5">Kontak / WhatsApp</th>
+                        <th class="py-3 px-3 sm:px-3.5">Alamat</th>
+                        <th class="py-3 px-3 sm:px-3.5 text-center">Akumulasi Order</th>
+                        <th class="py-3 px-3 sm:px-3.5 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-slate-700">

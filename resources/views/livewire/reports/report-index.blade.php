@@ -6,14 +6,23 @@
             <p class="text-xs text-slate-500 mt-0.5">Laporan omzet penjualan, penerimaan kas harian/bulanan, piutang, dan kinerja deadline.</p>
         </div>
 
-        <div class="mt-3 sm:mt-0 flex items-center gap-2">
-            <button type="button" wire:click="exportCsv" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0e3f32] hover:bg-[#124d3e] text-white font-bold text-xs rounded-xl shadow-xs transition-all active:scale-98">
-                <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                <span>Ekspor CSV</span>
+        <div class="mt-3 sm:mt-0 flex flex-wrap items-center gap-2">
+            <button type="button" wire:click="exportExcel" wire:loading.attr="disabled" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0e3f32] hover:bg-[#124d3e] text-white font-bold text-xs rounded-xl shadow-xs transition-all active:scale-98 disabled:opacity-50">
+                <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span wire:loading.remove wire:target="exportExcel">Ekspor Excel (.xlsx)</span>
+                <span wire:loading wire:target="exportExcel">Membuat Excel...</span>
             </button>
-            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 shadow-xs transition-colors">
+            <a href="{{ route('reports.print', ['tab' => $activeTab, 'start_date' => $startDate, 'end_date' => $endDate]) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 shadow-xs transition-colors">
                 <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                <span>Cetak Laporan</span>
+                <span>Cetak Dokumen Resmi</span>
+            </a>
+            <a href="{{ route('reports.download', ['tab' => $activeTab, 'start_date' => $startDate, 'end_date' => $endDate]) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-rose-700 hover:text-rose-800 font-bold text-xs rounded-xl border border-rose-200 shadow-xs transition-colors">
+                <svg class="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Unduh PDF</span>
+            </a>
+            <button type="button" wire:click="exportCsv" wire:loading.attr="disabled" title="Unduh format data mentah CSV" class="inline-flex items-center gap-1 px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs rounded-xl transition-all disabled:opacity-50">
+                <span wire:loading.remove wire:target="exportCsv">CSV</span>
+                <span wire:loading wire:target="exportCsv">...</span>
             </button>
         </div>
     </div>
@@ -101,7 +110,7 @@
                 <!-- Table Kas Masuk -->
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="bg-[#18222c] text-white text-[10px] font-bold uppercase tracking-wider">
+                        <tr class="bg-[#0e3f32] text-white text-[10px] font-bold uppercase tracking-wider">
                             <th class="py-2.5 px-3.5">Tanggal</th>
                             <th class="py-2.5 px-3.5">No. Invoice</th>
                             <th class="py-2.5 px-3.5">Pelanggan</th>
@@ -131,7 +140,7 @@
                 <!-- Table Transaksi / Omzet / Piutang / Overdue -->
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="bg-[#18222c] text-white text-[10px] font-bold uppercase tracking-wider">
+                        <tr class="bg-[#0e3f32] text-white text-[10px] font-bold uppercase tracking-wider">
                             <th class="py-2.5 px-3.5">No. Invoice</th>
                             <th class="py-2.5 px-3.5">Tanggal</th>
                             <th class="py-2.5 px-3.5">Target Deadline</th>

@@ -53,17 +53,6 @@ class Login extends Component
         $this->redirectIntended(route('dashboard'), navigate: true);
     }
 
-    public function setDemoCredentials(string $role): void
-    {
-        if ($role === 'admin') {
-            $this->username = 'admin';
-            $this->password = 'password';
-        } else {
-            $this->username = 'petugas';
-            $this->password = 'password';
-        }
-    }
-
     public function render()
     {
         return view('livewire.auth.login');

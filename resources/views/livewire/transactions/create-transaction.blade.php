@@ -11,8 +11,8 @@
             <p class="text-xs text-slate-500 mt-0.5">Pilih pelanggan, tentukan produk & ukuran pesanan, atur pembayaran awal, dan terbitkan nota.</p>
         </div>
         <div class="mt-4 sm:mt-0 flex items-center gap-2 text-xs font-semibold text-slate-500">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            Tahap Produksi Awal: <strong class="text-[#0e3f32] uppercase">CUTTING</strong>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Tahap Awal: <strong class="text-[#0e3f32] uppercase font-black">{{ !empty($tahapanProduksi) ? strtoupper($tahapanProduksi[0]) : 'CUTTING' }}</strong>
         </div>
     </div>
 
@@ -32,7 +32,7 @@
                             wire:click="$set('showNewCustomerModal', true)"
                             class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0e3f32] hover:text-[#124b3c] bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl transition-colors">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                        <span>+ Pelanggan Baru</span>
+                        <span>Pelanggan Baru</span>
                     </button>
                 </div>
 
@@ -160,17 +160,17 @@
                                 class="text-left p-3.5 rounded-2xl border border-slate-200/90 hover:border-[#0e3f32] hover:bg-slate-50/70 transition-all flex flex-col justify-between group shadow-2xs">
                             <div class="flex items-start justify-between gap-2">
                                 <div>
-                                    <span class="text-[10px] font-mono font-bold text-[#0d7a60] uppercase tracking-wider">{{ $p->kode_produk }}</span>
-                                    <h4 class="font-bold text-slate-900 text-xs mt-0.5 group-hover:text-[#0e3f32]">{{ $p->nama_produk }}</h4>
+                                    <span class="text-[11px] font-mono font-bold text-[#0d7a60] uppercase tracking-wider">{{ $p->kode_produk }}</span>
+                                    <h4 class="font-bold text-slate-900 text-sm mt-0.5 group-hover:text-[#0e3f32]">{{ $p->nama_produk }}</h4>
                                 </div>
-                                <span class="px-2 py-0.5 text-[9px] font-extrabold uppercase rounded-lg {{ $p->category?->type_badge_classes ?? 'bg-slate-100 text-slate-600' }}">
+                                <span class="px-2.5 py-0.5 text-xs font-semibold uppercase rounded-lg {{ $p->category?->type_badge_classes ?? 'bg-slate-100 text-slate-600' }}">
                                     {{ $p->category?->nama_kategori ?? '-' }}
                                 </span>
                             </div>
                             <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-                                <span class="text-xs font-black text-slate-900">
+                                <span class="text-sm font-bold text-slate-900 font-mono">
                                     Rp {{ number_format($p->harga_default, 0, ',', '.') }}
-                                    <span class="text-[10px] font-normal text-slate-400">/ {{ $p->satuan }}</span>
+                                    <span class="text-xs font-normal text-slate-400 font-sans">/ {{ $p->satuan }}</span>
                                 </span>
                                 <span class="w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-[#0e3f32] group-hover:text-white text-slate-500 flex items-center justify-center text-xs font-bold transition-colors">
                                     +
@@ -201,11 +201,11 @@
                         <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Batas Deadline Produksi *</label>
                         <input wire:model="deadline" type="date" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-[#0e3f32] focus:bg-white focus:outline-none">
                         <!-- Quick Deadline Presets -->
-                        <div class="flex gap-1.5 mt-2">
-                            <span class="text-[10px] text-slate-400 font-bold self-center">Preset:</span>
-                            <button type="button" wire:click="setDeadlinePreset(3)" class="px-2 py-0.5 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 rounded-lg text-[10px] font-bold text-slate-600 transition-colors">+3 Hari</button>
-                            <button type="button" wire:click="setDeadlinePreset(7)" class="px-2 py-0.5 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 rounded-lg text-[10px] font-bold text-slate-600 transition-colors">+7 Hari (Standar)</button>
-                            <button type="button" wire:click="setDeadlinePreset(14)" class="px-2 py-0.5 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 rounded-lg text-[10px] font-bold text-slate-600 transition-colors">+14 Hari</button>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                            <span class="text-xs text-slate-400 font-medium">Preset:</span>
+                            <button type="button" wire:click="setDeadlinePreset(3)" class="px-2.5 py-1 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 rounded-lg text-xs font-semibold text-slate-600 transition-colors">+3 Hari</button>
+                            <button type="button" wire:click="setDeadlinePreset(7)" class="px-2.5 py-1 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 rounded-lg text-xs font-semibold text-slate-600 transition-colors">+7 Hari (Standar)</button>
+                            <button type="button" wire:click="setDeadlinePreset(14)" class="px-2.5 py-1 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 rounded-lg text-xs font-semibold text-slate-600 transition-colors">+14 Hari</button>
                         </div>
                     </div>
                 </div>
@@ -280,23 +280,27 @@
                             <button type="button" 
                                     wire:click="toggleTahap('{{ $stageKey }}')"
                                     @if($stageKey === 'selesai') disabled @endif
-                                    class="p-2 rounded-xl border text-left transition-all flex flex-col justify-between relative {{ $isActive ? 'bg-emerald-50/70 border-emerald-300 text-emerald-950 ring-1 ring-emerald-300' : 'bg-slate-50 border-slate-200 text-slate-400 opacity-60' }} {{ $stageKey === 'selesai' ? 'cursor-default' : 'cursor-pointer hover:border-emerald-400' }}">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="w-4 h-4 rounded-md flex items-center justify-center text-[10px] font-bold {{ $isActive ? 'bg-[#0e3f32] text-white' : 'bg-slate-200 text-slate-400' }}">
-                                        @if($isActive) &#10003; @endif
+                                    class="p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between relative {{ $isActive ? 'bg-emerald-50/70 border-emerald-300 text-emerald-950 ring-1 ring-emerald-300' : 'bg-slate-50 border-slate-200 text-slate-400 opacity-60' }} {{ $stageKey === 'selesai' ? 'cursor-default' : 'cursor-pointer hover:border-emerald-400' }}">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold {{ $isActive ? 'bg-[#0e3f32] text-white' : 'bg-slate-200 text-slate-400' }}">
+                                        @if($isActive)
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                                            </svg>
+                                        @endif
                                     </span>
                                     @if($stageKey === 'selesai')
-                                        <span class="text-[9px] text-slate-400 font-semibold">(Wajib)</span>
+                                        <span class="text-[10px] text-slate-400 font-semibold">(Wajib)</span>
                                     @endif
                                 </div>
                                 <div>
-                                    <span class="text-xs font-extrabold block">{{ $stageInfo['label'] }}</span>
-                                    <span class="text-[9px] block text-slate-500">{{ $stageInfo['desc'] }}</span>
+                                    <span class="text-xs font-bold block text-slate-900">{{ $stageInfo['label'] }}</span>
+                                    <span class="text-[11px] block text-slate-500">{{ $stageInfo['desc'] }}</span>
                                 </div>
                             </button>
                         @endforeach
                     </div>
-                    <p class="text-[10px] text-slate-400 mt-2">
+                    <p class="text-xs text-slate-400 mt-2.5">
                         * Status awal antrean produksi otomatis mengikuti tahap pertama yang dipilih (misal: jika pilih <strong>Sablon Saja</strong>, status awal langsung masuk ke kolom <strong>Printing</strong>).
                     </p>
                 </div>
@@ -325,20 +329,20 @@
                         <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/90 space-y-2">
                             <div class="flex items-start justify-between gap-2">
                                 <div>
-                                    <h4 class="font-extrabold text-xs text-slate-900">{{ $item['nama_produk'] }}</h4>
+                                    <h4 class="font-bold text-sm text-slate-900">{{ $item['nama_produk'] }}</h4>
                                     @if(!empty($item['summary_sizes']))
                                         <div class="flex flex-wrap gap-1 mt-1">
-                                            <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold text-emerald-800 font-mono">
+                                            <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-xs font-semibold text-emerald-800 font-mono">
                                                 {{ $item['summary_sizes'] }}
                                             </span>
                                         </div>
                                     @endif
                                 </div>
-                                <div class="flex items-center gap-1 shrink-0">
-                                    <button type="button" wire:click="editCartItem({{ $index }})" class="text-[10px] font-bold text-[#0e3f32] hover:underline px-1.5 py-0.5 bg-emerald-50 rounded">
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" wire:click="editCartItem({{ $index }})" class="text-xs font-semibold text-[#0e3f32] hover:text-[#124b3c] px-2 py-1 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors">
                                         Edit
                                     </button>
-                                    <button type="button" wire:click="removeFromCart({{ $index }})" class="text-[10px] font-bold text-rose-500 hover:text-rose-700 px-1.5 py-0.5 bg-rose-50 rounded">
+                                    <button type="button" wire:click="removeFromCart({{ $index }})" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-2 py-1 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors">
                                         Hapus
                                     </button>
                                 </div>

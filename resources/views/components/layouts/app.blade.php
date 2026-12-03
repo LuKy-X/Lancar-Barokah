@@ -51,7 +51,7 @@
         <div class="px-3.5 py-3 border-b border-slate-100">
             <a href="{{ route('transactions.create') }}" class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 bg-[#0e3f32] hover:bg-[#124b3c] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md shadow-[#0e3f32]/20 transition-all duration-150 transform active:scale-98">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                <span>+ Buat Order Baru</span>
+                <span>Buat Order Baru</span>
             </a>
         </div>
 
@@ -74,10 +74,20 @@
             </a>
 
             <!-- Monitoring Produksi (Kanban) Link -->
+            @php
+                $activeProdCount = \App\Models\Transaction::where('status_produksi', '!=', 'selesai')->count();
+            @endphp
             <a href="{{ route('production.board') }}" 
-               class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition-all duration-150 {{ request()->routeIs('production.*') ? 'bg-[#0e3f32] text-white shadow-md shadow-[#0e3f32]/25' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
-                <svg class="w-5 h-5 shrink-0 opacity-85" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
-                <span>Monitoring Produksi</span>
+               class="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold transition-all duration-150 {{ request()->routeIs('production.*') ? 'bg-[#0e3f32] text-white shadow-md shadow-[#0e3f32]/25' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 shrink-0 opacity-85" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+                    <span>Monitoring Produksi</span>
+                </div>
+                @if($activeProdCount > 0)
+                    <span class="px-2 py-0.5 text-[10px] font-black rounded-full {{ request()->routeIs('production.*') ? 'bg-white/20 text-white' : 'bg-[#0e3f32]/10 text-[#0e3f32]' }}">
+                        {{ $activeProdCount }}
+                    </span>
+                @endif
             </a>
 
             <!-- Pembayaran Kasir Link -->
@@ -190,9 +200,6 @@
                     <h2 class="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight">
                         Selamat Datang, {{ auth()->user()->name ?? 'Petugas' }}!
                     </h2>
-                    <p class="text-[10px] text-slate-400 font-medium hidden sm:block">
-                        Kelola pesanan transaksi & pantau alur produksi sablon secara real-time.
-                    </p>
                 </div>
             </div>
 
@@ -202,7 +209,6 @@
                    class="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-800 text-xs font-medium rounded-full border border-slate-200/80 transition-colors w-52">
                     <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     <span class="truncate">Cari transaksi / data...</span>
-                    <kbd class="ml-auto text-[9px] text-slate-400 bg-white px-1 py-0.5 rounded border border-slate-200 font-mono">⌘K</kbd>
                 </a>
 
                 <!-- Round Action Buttons (Bankio Style) -->
@@ -212,7 +218,7 @@
 
                 <a href="{{ route('transactions.create') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0e3f32] hover:bg-[#124b3c] text-white font-bold text-xs rounded-full shadow-sm shadow-[#0e3f32]/20 transition-all active:scale-98">
                     <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                    <span>+ Order Baru</span>
+                    <span>Order Baru</span>
                 </a>
                 
                 <!-- Avatar Pill -->

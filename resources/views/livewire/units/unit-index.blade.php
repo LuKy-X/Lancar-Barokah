@@ -1,20 +1,16 @@
-<div class="space-y-4">
+<div class="space-y-6 pb-16">
     <!-- Header Section -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+    <div class="sm:flex sm:items-center sm:justify-between pb-4 border-b border-slate-200">
         <div>
-            <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-md bg-teal-50 text-teal-800 border border-teal-200/60">Master Data</span>
-                <span class="text-xs text-slate-400 font-medium">Satuan Operasional</span>
-            </div>
-            <h1 class="text-base sm:text-lg font-black text-slate-900 tracking-tight mt-1">
+            <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                 Satuan Ukuran Produk
             </h1>
-            <p class="text-xs text-slate-500 font-medium mt-0.5">
+            <p class="text-xs text-slate-500 mt-0.5">
                 Kelola satuan ukuran transaksi pakaian (pcs, lusin), jasa sablon (titik), dan perlengkapan (roll, pack).
             </p>
         </div>
-        <div class="flex items-center gap-2">
-            <button wire:click="openCreateModal" class="inline-flex items-center gap-2 px-3.5 py-2 bg-[#0e3f32] hover:bg-[#124b3c] text-white text-xs font-bold rounded-xl shadow-sm shadow-[#0e3f32]/20 transition-all duration-150 transform active:scale-95 cursor-pointer">
+        <div class="mt-4 sm:mt-0 flex gap-2">
+            <button wire:click="openCreateModal" class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0e3f32] hover:bg-[#124b3c] text-white font-bold text-xs rounded-2xl shadow-md shadow-[#0e3f32]/20 transition-all active:scale-98 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
                 <span>Tambah Satuan</span>
             </button>
@@ -40,7 +36,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                    <tr class="border-b border-slate-100 bg-slate-50/75 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                    <tr class="bg-[#0e3f32] text-white text-xs font-bold uppercase tracking-wider">
                         <th class="py-3 px-4">Kode Satuan</th>
                         <th class="py-3 px-4">Nama Satuan</th>
                         <th class="py-3 px-4">Keterangan</th>
@@ -53,7 +49,7 @@
                     @forelse($units as $unit)
                         <tr class="hover:bg-slate-50/70 transition-colors">
                             <td class="py-3 px-4 whitespace-nowrap">
-                                <span class="font-mono font-black text-slate-900 px-2.5 py-1 bg-slate-100 rounded-lg border border-slate-200 text-xs">
+                                <span class="font-mono font-bold text-slate-900 px-2.5 py-1 bg-slate-100 rounded-lg border border-slate-200 text-xs">
                                     {{ $unit->kode_satuan }}
                                 </span>
                             </td>
@@ -64,14 +60,14 @@
                                 {{ $unit->keterangan ?: '-' }}
                             </td>
                             <td class="py-3 px-4 text-center whitespace-nowrap">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
                                     {{ $unit->products_count }} Produk
                                 </span>
                             </td>
                             <td class="py-3 px-4 text-center whitespace-nowrap">
                                 <button type="button" 
                                         wire:click="toggleActive({{ $unit->id }})"
-                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold transition-all cursor-pointer {{ $unit->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100' : 'bg-slate-100 text-slate-500 border border-slate-200 hover:bg-slate-200' }}"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer {{ $unit->is_active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100' : 'bg-slate-100 text-slate-500 border border-slate-200 hover:bg-slate-200' }}"
                                         title="Ubah status">
                                     <span class="w-1.5 h-1.5 rounded-full {{ $unit->is_active ? 'bg-emerald-500' : 'bg-slate-400' }}"></span>
                                     {{ $unit->is_active ? 'Aktif' : 'Non-Aktif' }}

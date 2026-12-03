@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\ReportController;
 use App\Livewire\Auth\Login;
 use App\Livewire\Categories\CategoryIndex;
 use App\Livewire\Customers\CustomerDetail;
@@ -92,6 +93,8 @@ Route::middleware(['auth', 'active'])->group(function () {
 
         // Reports & Analytics
         Route::get('/reports', ReportIndex::class)->name('reports.index');
+        Route::get('/reports/print', [ReportController::class, 'print'])->name('reports.print');
+        Route::get('/reports/download', [ReportController::class, 'download'])->name('reports.download');
 
         // Staff & Users Management
         Route::get('/users', UserIndex::class)->name('users.index');

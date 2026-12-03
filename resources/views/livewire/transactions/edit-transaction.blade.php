@@ -67,24 +67,28 @@
                             wire:click="toggleTahap('{{ $stageKey }}')"
                             @if($stageKey === 'selesai' || $isCurrent) disabled @endif
                             class="p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between relative {{ $isActive ? 'bg-emerald-50/70 border-emerald-300 text-emerald-950 ring-1 ring-emerald-300' : 'bg-slate-50 border-slate-200 text-slate-400 opacity-60' }} {{ ($stageKey === 'selesai' || $isCurrent) ? 'cursor-default' : 'cursor-pointer hover:border-emerald-400' }}">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="w-4 h-4 rounded-md flex items-center justify-center text-[10px] font-bold {{ $isActive ? 'bg-[#0e3f32] text-white' : 'bg-slate-200 text-slate-400' }}">
-                                @if($isActive) &#10003; @endif
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold {{ $isActive ? 'bg-[#0e3f32] text-white' : 'bg-slate-200 text-slate-400' }}">
+                                @if($isActive)
+                                    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                                    </svg>
+                                @endif
                             </span>
                             @if($isCurrent)
-                                <span class="text-[8px] font-extrabold uppercase px-1 py-0.5 rounded bg-[#0e3f32] text-white">Aktif</span>
+                                <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#0e3f32] text-white">Aktif</span>
                             @elseif($stageKey === 'selesai')
-                                <span class="text-[8px] text-slate-400 font-semibold">(Wajib)</span>
+                                <span class="text-[10px] text-slate-400 font-semibold">(Wajib)</span>
                             @endif
                         </div>
                         <div>
-                            <span class="text-xs font-extrabold block">{{ $stageInfo['label'] }}</span>
-                            <span class="text-[9px] block text-slate-500">{{ $stageInfo['desc'] }}</span>
+                            <span class="text-xs font-bold block text-slate-900">{{ $stageInfo['label'] }}</span>
+                            <span class="text-[11px] block text-slate-500">{{ $stageInfo['desc'] }}</span>
                         </div>
                     </button>
                 @endforeach
             </div>
-            <p class="text-[10px] text-slate-400 mt-2">
+            <p class="text-xs text-slate-400 mt-2.5">
                 * Tahap yang saat ini sedang aktif berjalan pada pesanan tidak dapat dinonaktifkan sebelum statusnya dipindahkan terlebih dahulu.
             </p>
         </div>

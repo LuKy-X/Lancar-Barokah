@@ -50,6 +50,25 @@
         </div>
 
         <div class="mt-4 sm:mt-0 flex flex-wrap items-center gap-2">
+            @if(!empty($transaction->customer->no_hp))
+                @php
+                    $waPhone = preg_replace('/^0/', '62', preg_replace('/[^0-9]/', '', $transaction->customer->no_hp));
+                    $currStage = \App\Models\Transaction::STAGE_LABELS[$transaction->status_produksi] ?? ucfirst($transaction->status_produksi);
+                    $waMsg = "Halo Kak {$transaction->customer->nama}, berikut rincian pesanan Anda di *Lancar Barokah Sablon & Konveksi*:\n\n"
+                        . "*No. Invoice:* {$transaction->invoice_no}\n"
+                        . "*Status Produksi:* {$currStage}\n"
+                        . "*Batas Deadline:* " . $transaction->deadline->format('d/m/Y') . "\n"
+                        . "*Total Tagihan:* Rp " . number_format($transaction->total_tagihan, 0, ',', '.') . "\n"
+                        . "*Total Terbayar:* Rp " . number_format($transaction->total_bayar, 0, ',', '.') . "\n"
+                        . "*Sisa Tagihan:* Rp " . number_format($transaction->sisa_tagihan, 0, ',', '.') . "\n\n"
+                        . "Terima kasih atas kepercayaannya.";
+                @endphp
+                <a href="https://wa.me/{{ $waPhone }}?text={{ rawurlencode($waMsg) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+                    <span>Kirim Nota ke WA</span>
+                </a>
+            @endif
+
             <!-- Invoice Print / PDF Buttons -->
             <a href="{{ route('invoices.preview', $transaction) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl border border-slate-200 shadow-2xs transition-colors">
                 <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -65,7 +84,7 @@
             </a>
 
             <!-- Update Production Status CTA -->
-            <button wire:click="openStatusModal" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0e3f32] hover:bg-[#124b3c] text-white text-xs font-bold rounded-xl shadow-md shadow-[#0e3f32]/20 transition-all">
+            <button wire:click="openStatusModal" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0e3f32] hover:bg-[#124b3c] text-white text-xs font-bold rounded-xl shadow-md shadow-[#0e3f32]/20 transition-all cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                 <span>Update Status</span>
             </button>
@@ -81,36 +100,36 @@
             <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6">
                 <div class="flex items-start justify-between">
                     <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pemesan (Customer)</span>
-                        <h3 class="text-base font-black text-slate-900 mt-0.5">{{ $transaction->customer->nama ?? '-' }}</h3>
-                        <p class="text-xs text-[#0d7a60] font-mono font-bold mt-0.5">{{ $transaction->customer->no_customer ?? '-' }}</p>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pemesan (Customer)</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-0.5">{{ $transaction->customer->nama ?? '-' }}</h3>
+                        <p class="text-xs text-[#0d7a60] font-mono font-semibold mt-0.5">{{ $transaction->customer->no_customer ?? '-' }}</p>
                     </div>
                     @if(!empty($transaction->customer->no_hp))
-                        <a href="https://wa.me/{{ preg_replace('/^0/', '62', preg_replace('/[^0-9]/', '', $transaction->customer->no_hp)) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-xl border border-emerald-200 transition-colors">
+                        <a href="https://wa.me/{{ $waPhone }}?text={{ rawurlencode($waMsg) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-xl border border-emerald-200 transition-colors">
                             <span>Hubungi WA</span>
-                            <span class="text-[11px] font-normal">({{ $transaction->customer->no_hp }})</span>
+                            <span class="text-xs font-normal">({{ $transaction->customer->no_hp }})</span>
                         </a>
                     @endif
                 </div>
 
                 <div class="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-slate-100 text-xs">
                     <div>
-                        <span class="text-slate-400 block mb-0.5">Target Selesai (Deadline):</span>
-                        <span class="font-bold text-slate-800 {{ $transaction->is_overdue ? 'text-rose-600 font-extrabold' : '' }}">
+                        <span class="text-slate-500 block mb-0.5 font-medium">Target Selesai (Deadline):</span>
+                        <span class="font-bold text-slate-800 {{ $transaction->is_overdue ? 'text-rose-600' : '' }}">
                             {{ $transaction->deadline->translatedFormat('l, d F Y') }}
                             @if($transaction->is_overdue)
-                                <span class="text-[10px] text-rose-500 block">(Terlewat / Overdue)</span>
+                                <span class="text-xs text-rose-500 font-semibold block">(Terlewat / Overdue)</span>
                             @endif
                         </span>
                     </div>
                     <div>
-                        <span class="text-slate-400 block mb-0.5">Status Pengambilan:</span>
+                        <span class="text-slate-500 block mb-0.5 font-medium">Status Pengambilan:</span>
                         <div class="flex items-center gap-2">
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold uppercase {{ $transaction->status_pengambilan === 'diambil' ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-600' }}">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold uppercase {{ $transaction->status_pengambilan === 'diambil' ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-600' }}">
                                 {{ str_replace('_', ' ', $transaction->status_pengambilan) }}
                             </span>
                             @if($transaction->status_pengambilan === 'belum_diambil' && $transaction->status_produksi === 'selesai')
-                                <button type="button" wire:click="markAsPickedUp" class="text-[10px] font-bold text-[#0e3f32] hover:underline bg-emerald-50 px-2 py-0.5 rounded">
+                                <button type="button" wire:click="markAsPickedUp" class="text-xs font-semibold text-[#0e3f32] hover:underline bg-emerald-50 px-2.5 py-1 rounded-lg">
                                     Tandai Diambil
                                 </button>
                             @endif
@@ -191,7 +210,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
-                            <tr class="bg-[#18222c] text-white text-[11px] font-extrabold uppercase tracking-wider">
+                            <tr class="bg-[#0e3f32] text-white text-[11px] font-extrabold uppercase tracking-wider">
                                 <th class="py-3 px-6">Nama Produk / Jasa (Snapshot)</th>
                                 <th class="py-3 px-4 text-center">Ukuran</th>
                                 <th class="py-3 px-4 text-center">Jumlah</th>
@@ -205,7 +224,7 @@
                                     <td class="py-3.5 px-6">
                                         <div class="font-bold text-slate-900">{{ $item->nama_produk_snapshot }}</div>
                                         @if($item->catatan)
-                                            <div class="text-[10px] text-slate-400 italic mt-0.5">{{ $item->catatan }}</div>
+                                            <div class="text-xs text-slate-400 italic mt-0.5">{{ $item->catatan }}</div>
                                         @endif
                                     </td>
                                     <td class="py-3.5 px-4 text-center font-bold font-mono text-slate-800">
@@ -232,7 +251,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <h3 class="text-sm font-black text-slate-900 tracking-tight">Timeline & Riwayat Tahapan Produksi</h3>
-                        <p class="text-[11px] text-slate-400">Seluruh mutasi status alur sablon tercatat otomatis</p>
+                        <p class="text-xs text-slate-400">Seluruh mutasi status alur sablon tercatat otomatis</p>
                     </div>
                     <button type="button" wire:click="openStatusModal" class="text-xs font-bold text-[#0e3f32] hover:underline">
                         + Update Status
@@ -249,7 +268,7 @@
                                     <span class="text-slate-400 font-mono">{{ $history->waktu->format('d M Y, H:i') }}</span>
                                 </div>
                                 <p class="text-slate-600 mt-1">{{ $history->catatan ?? '-' }}</p>
-                                <p class="text-[10px] text-slate-400 mt-0.5">Petugas: {{ $history->user->name ?? 'Sistem' }}</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Petugas: {{ $history->user->name ?? 'Sistem' }}</p>
                             </div>
                         </div>
                     @empty
@@ -325,16 +344,16 @@
 
                 <div class="space-y-2.5">
                     @forelse($payments as $p)
-                        <div class="p-3 rounded-2xl bg-slate-50/80 border border-slate-200 text-xs space-y-1">
+                        <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200 text-xs space-y-1.5">
                             <div class="flex items-center justify-between">
-                                <span class="font-black text-slate-900 uppercase tracking-wider text-[10px]">
+                                <span class="font-bold text-slate-900 uppercase tracking-wider text-xs">
                                     {{ $p->jenis_bayar }} &bull; {{ strtoupper($p->metode_bayar) }}
                                 </span>
-                                <span class="font-mono font-black text-emerald-700">
+                                <span class="font-mono font-bold text-emerald-700 text-sm">
                                     Rp {{ number_format($p->jumlah_bayar, 0, ',', '.') }}
                                 </span>
                             </div>
-                            <div class="flex items-center justify-between text-[10px] text-slate-400">
+                            <div class="flex items-center justify-between text-xs text-slate-500">
                                 <span>{{ $p->tanggal_bayar->format('d/m/Y') }} oleh {{ $p->user->name ?? 'Kasir' }}</span>
                                 <div class="flex items-center gap-2">
                                     @if($p->bukti_bayar)
@@ -469,7 +488,7 @@
                                         $isInPipeline = $transaction->hasStage($sKey);
                                     @endphp
                                     <option value="{{ $sKey }}">
-                                        {{ $sLabel }} {{ $isInPipeline ? '✓ (Alur Pesanan)' : '(Di Luar Alur)' }}
+                                        {{ $sLabel }} {{ $isInPipeline ? '[Alur Pesanan]' : '[Di Luar Alur]' }}
                                     </option>
                                 @endforeach
                             </select>

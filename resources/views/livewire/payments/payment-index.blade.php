@@ -82,15 +82,15 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                    <tr class="bg-[#18222c] text-white text-[10px] font-extrabold uppercase tracking-wider">
-                        <th class="py-2.5 px-3.5">Tanggal</th>
-                        <th class="py-2.5 px-3.5">Invoice & Pelanggan</th>
-                        <th class="py-2.5 px-3.5">Jenis Pembayaran</th>
-                        <th class="py-2.5 px-3.5">Metode</th>
-                        <th class="py-2.5 px-3.5 text-center">Bukti Bayar</th>
-                        <th class="py-2.5 px-3.5">Dicatat Oleh</th>
-                        <th class="py-2.5 px-3.5 text-right">Nominal (Rp)</th>
-                        <th class="py-2.5 px-3.5 text-right">Aksi</th>
+                    <tr class="bg-[#0e3f32] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                        <th class="py-3 px-3.5">Tanggal</th>
+                        <th class="py-3 px-3.5">Invoice & Pelanggan</th>
+                        <th class="py-3 px-3.5">Jenis Pembayaran</th>
+                        <th class="py-3 px-3.5">Metode</th>
+                        <th class="py-3 px-3.5 text-center">Bukti Bayar</th>
+                        <th class="py-3 px-3.5">Dicatat Oleh</th>
+                        <th class="py-3 px-3.5 text-right">Nominal (Rp)</th>
+                        <th class="py-3 px-3.5 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-slate-700">

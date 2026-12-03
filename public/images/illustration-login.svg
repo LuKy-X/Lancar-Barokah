@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="bgBlob" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#e6f4ea" stop-opacity="0.6" />
+    </linearGradient>
+    <linearGradient id="orangeSweater" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+    <linearGradient id="greenChair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#124b3c" />
+      <stop offset="100%" stop-color="#0e3f32" />
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0e3f32" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Background Blob (Harmonious Mint Tint) -->
+  <path d="M 80,240 C 40,160 110,80 200,60 C 290,40 400,65 440,140 C 480,215 460,300 390,340 C 320,380 120,320 80,240 Z" fill="url(#bgBlob)" />
+
+  <!-- Minimalist Wall Clock -->
+  <g transform="translate(265, 80)" opacity="0.65">
+    <rect x="-16" y="-16" width="32" height="32" rx="8" fill="#d1fae5" stroke="#a7f3d0" stroke-width="1.5" />
+    <!-- Clock marks & hands -->
+    <circle cx="0" cy="0" r="1.5" fill="#0e3f32" />
+    <line x1="0" y1="0" x2="0" y2="-7" stroke="#0e3f32" stroke-width="1.5" stroke-linecap="round" />
+    <line x1="0" y1="0" x2="5" y2="2" stroke="#0e3f32" stroke-width="1.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Left Side: Mini Credenza & Indoor Botanical Plant -->
+  <g transform="translate(75, 220)">
+    <!-- Monstera / Ficus Plant Leaves -->
+    <g transform="translate(25, -20)">
+      <!-- Leaf 1 -->
+      <path d="M 0,0 C -15,-15 -25,-5 -22,12 C -18,20 0,10 0,0 Z" fill="#10b981" opacity="0.85" />
+      <!-- Leaf 2 -->
+      <path d="M 0,0 C -5,-25 15,-25 18,-5 C 20,8 0,10 0,0 Z" fill="#059669" />
+      <!-- Leaf 3 -->
+      <path d="M 0,0 C 15,-12 30,2 22,18 C 12,22 0,10 0,0 Z" fill="#34d399" opacity="0.9" />
+      <!-- Leaf 4 (Center top) -->
+      <path d="M 0,0 C -8,-32 8,-35 6,-10 Z" fill="#047857" />
+      <!-- Plant Stem -->
+      <path d="M 0,0 L 0,12" stroke="#047857" stroke-width="2" stroke-linecap="round" />
+      <!-- Pot -->
+      <path d="M -14,12 L 14,12 L 10,32 L -10,32 Z" fill="#d1fae5" stroke="#a7f3d0" stroke-width="1.5" />
+    </g>
+
+    <!-- 3-Drawer Cabinet -->
+    <rect x="0" y="32" width="56" height="70" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#softShadow)" />
+    <!-- Drawer 1 -->
+    <line x1="6" y1="55" x2="50" y2="55" stroke="#f1f5f9" stroke-width="1.5" />
+    <rect x="23" y="42" width="10" height="2.5" rx="1" fill="#cbd5e1" />
+    <!-- Drawer 2 -->
+    <line x1="6" y1="78" x2="50" y2="78" stroke="#f1f5f9" stroke-width="1.5" />
+    <rect x="23" y="65" width="10" height="2.5" rx="1" fill="#cbd5e1" />
+    <!-- Drawer 3 -->
+    <rect x="23" y="88" width="10" height="2.5" rx="1" fill="#cbd5e1" />
+    <!-- Cabinet Feet -->
+    <line x1="6" y1="102" x2="6" y2="108" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="50" y1="102" x2="50" y2="108" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Left Character: Woman (Customer / Team) -->
+  <!-- Woman's Chair (Harmonized Pine Green #0e3f32) -->
+  <g id="womanChair">
+    <!-- Backrest -->
+    <path d="M 148,220 C 148,195 152,175 168,175 C 184,175 188,195 188,220 L 188,275 L 148,275 Z" fill="url(#greenChair)" rx="10" />
+    <!-- Seat Cushion -->
+    <path d="M 144,272 L 202,272 C 205,272 207,276 205,280 L 195,292 L 148,292 C 144,292 142,286 144,272 Z" fill="#0a2c23" />
+    <!-- Chair Legs -->
+    <line x1="152" y1="292" x2="142" y2="355" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+    <line x1="195" y1="292" x2="200" y2="355" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Woman Body -->
+  <g id="womanBody">
+    <!-- Left Hand on Lap / Table -->
+    <path d="M 188,245 L 210,252 L 218,252" stroke="#fed7aa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Trousers / Legs (Slate Charcoal #1e293b) -->
+    <path d="M 160,268 L 222,268 C 228,268 232,274 230,282 L 218,340 C 216,346 220,350 225,350 L 246,350" fill="none" stroke="#1e293b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Shoes (Warm Ochre #d97706) -->
+    <path d="M 242,346 C 248,346 258,348 260,354 C 260,357 245,357 238,357 Z" fill="#d97706" />
+
+    <!-- White Blouse / Torso -->
+    <path d="M 166,192 C 170,185 195,185 198,192 L 206,268 L 160,268 Z" fill="#ffffff" stroke="#f1f5f9" stroke-width="1.5" />
+
+    <!-- Right Arm Typing on Laptop -->
+    <path d="M 194,204 L 212,238 L 228,242" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Right Hand -->
+    <circle cx="230" cy="242" r="3.5" fill="#fed7aa" />
+
+    <!-- Head & Hair -->
+    <!-- Neck -->
+    <rect x="178" y="180" width="8" height="12" fill="#fed7aa" />
+    <!-- Head -->
+    <circle cx="184" cy="172" r="11" fill="#fed7aa" />
+    <!-- Face details: soft profile nose -->
+    <path d="M 193,172 L 196,174 L 193,176" stroke="#fed7aa" stroke-width="1.5" fill="none" stroke-linecap="round" />
+    <!-- Long Flowing Dark Hair -->
+    <path d="M 184,158 C 170,158 162,170 162,185 C 162,205 168,228 174,232 C 176,225 174,200 176,190 C 178,172 186,166 195,168 C 196,162 191,158 184,158 Z" fill="#0f172a" />
+    <!-- Hair Bangs -->
+    <path d="M 180,160 C 188,160 196,166 194,175 C 188,170 182,170 180,160 Z" fill="#0f172a" />
+  </g>
+
+  <!-- Center Meeting Desk -->
+  <g id="meetingDesk">
+    <!-- Slim Modern Black Table Top -->
+    <rect x="180" y="248" width="170" height="7" rx="3" fill="#0f172a" />
+    <!-- Left Table Leg (Angled) -->
+    <line x1="205" y1="255" x2="175" y2="355" stroke="#334155" stroke-width="3" stroke-linecap="round" />
+    <!-- Center Table Leg (Cross support) -->
+    <line x1="225" y1="255" x2="235" y2="355" stroke="#475569" stroke-width="2.5" stroke-linecap="round" />
+    <!-- Right Table Leg (Angled) -->
+    <line x1="325" y1="255" x2="350" y2="355" stroke="#334155" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Open Laptop on Desk (Warm Tangerine Orange #f97316) -->
+    <g transform="translate(222, 226)">
+      <!-- Base -->
+      <polygon points="4,22 34,22 38,25 0,25" fill="#cbd5e1" />
+      <!-- Screen Lid (Orange accent) -->
+      <polygon points="18,3 36,3 34,22 16,22" fill="#f97316" />
+      <!-- Screen Inner Glow -->
+      <polygon points="19,5 34,5 32,20 18,20" fill="#fed7aa" opacity="0.9" />
+      <!-- Small Logo on Back of Lid -->
+      <circle cx="26" cy="12" r="1.5" fill="#ffffff" opacity="0.8" />
+    </g>
+  </g>
+
+  <!-- Right Character: Man (Consultant / Owner) -->
+  <!-- Man's Chair (Harmonized Pine Green #0e3f32) -->
+  <g id="manChair">
+    <!-- Backrest -->
+    <path d="M 370,225 C 370,200 374,180 390,180 C 406,180 410,200 410,225 L 410,285 L 370,285 Z" fill="url(#greenChair)" rx="10" />
+    <!-- Seat Cushion -->
+    <path d="M 350,282 L 412,282 C 416,282 418,286 416,290 L 405,302 L 354,302 C 348,302 346,296 350,282 Z" fill="#0a2c23" />
+    <!-- Chair Legs -->
+    <line x1="365" y1="302" x2="358" y2="355" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+    <line x1="405" y1="302" x2="415" y2="355" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Man Body -->
+  <g id="manBody">
+    <!-- Trousers / Legs (Deep Slate #1e293b) -->
+    <path d="M 390,274 L 340,274 C 330,274 326,280 326,292 L 324,342 C 324,348 320,350 312,350 L 295,350" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Shoes (Dark Charcoal #0f172a) -->
+    <path d="M 315,346 C 305,346 290,348 288,354 C 288,357 308,357 320,357 Z" fill="#0f172a" />
+
+    <!-- Orange Knitted Sweater / Torso (Warm Contrast Highlight) -->
+    <path d="M 355,190 C 362,184 388,184 395,190 L 388,276 L 348,276 Z" fill="url(#orangeSweater)" filter="url(#softShadow)" />
+    <!-- White Shirt Collar Peeking Out -->
+    <polygon points="368,188 375,196 382,188 375,185" fill="#ffffff" />
+
+    <!-- Left Arm Resting on Thigh -->
+    <path d="M 388,205 L 378,255 L 362,260" fill="none" stroke="#ea580c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Right Arm Gesturing / Explaining Across Table -->
+    <!-- Upper arm & Forearm extended -->
+    <path d="M 358,206 L 328,236 L 285,232" fill="none" stroke="url(#orangeSweater)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Open Welcoming Hand -->
+    <path d="M 285,232 L 274,230 C 271,229 270,227 272,225 C 274,223 277,224 282,227 Z" fill="#fed7aa" />
+
+    <!-- Head & Hair -->
+    <!-- Neck -->
+    <rect x="368" y="178" width="10" height="12" fill="#fed7aa" />
+    <!-- Head -->
+    <circle cx="374" cy="168" r="11" fill="#fed7aa" />
+    <!-- Profile nose pointing left -->
+    <path d="M 364,168 L 361,170 L 364,172" stroke="#fed7aa" stroke-width="1.5" fill="none" stroke-linecap="round" />
+    <!-- Modern Styled Haircut -->
+    <path d="M 374,155 C 385,155 390,165 388,176 C 382,176 380,172 376,168 C 372,165 365,168 364,162 C 364,158 368,155 374,155 Z" fill="#0f172a" />
+    <!-- Sideburns & back hair -->
+    <path d="M 386,166 C 388,172 386,178 382,182 L 380,176 Z" fill="#0f172a" />
+  </g>
+
+  <!-- Gentle Floor Line -->
+  <line x1="60" y1="358" x2="440" y2="358" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 6" opacity="0.6" />
+</svg>

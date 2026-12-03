@@ -7,7 +7,7 @@
         </a>
         <a href="{{ route('transactions.create', ['customer_id' => $customer->id]) }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0e3f32] hover:bg-[#124b3c] text-white font-bold text-xs rounded-2xl shadow-md shadow-[#0e3f32]/20 transition-all">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-            <span>+ Buat Order untuk Pelanggan Ini</span>
+            <span>Buat Order untuk Pelanggan Ini</span>
         </a>
     </div>
 
@@ -79,7 +79,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                    <tr class="bg-[#18222c] text-white text-[11px] font-extrabold uppercase tracking-wider">
+                    <tr class="bg-[#0e3f32] text-white text-[10px] font-extrabold uppercase tracking-wider">
                         <th class="py-3.5 px-6">Invoice</th>
                         <th class="py-3.5 px-6">Tanggal & Deadline</th>
                         <th class="py-3.5 px-6 text-center">Status Produksi</th>

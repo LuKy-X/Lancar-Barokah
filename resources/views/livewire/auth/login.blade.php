@@ -16,47 +16,17 @@
             </div>
         </div>
 
-        <!-- Center: Modern Graphic Illustration of Sablon & Order Workflow -->
-        <div class="relative z-10 my-auto py-8 space-y-6">
-            <!-- Custom Clean Vector Graphic Presentation (JETVIN style) -->
-            <div class="relative w-full max-w-sm mx-auto flex items-center justify-center py-4">
-                <div class="w-48 h-48 rounded-3xl bg-white border border-emerald-100 shadow-xl shadow-emerald-500/10 flex flex-col items-center justify-center p-6 relative">
-                    <!-- Screen Print Frame / T-Shirt Graphic Icon -->
-                    <div class="w-20 h-20 rounded-2xl bg-emerald-50 text-[#0e3f32] flex items-center justify-center mb-3 border border-emerald-200/60 shadow-inner">
-                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                    </div>
-                    <span class="text-xs font-extrabold text-slate-800">Manajemen Produksi</span>
-                    <span class="text-[10px] text-emerald-700 font-semibold mt-0.5">5 Tahap Alur Sablon</span>
-
-                    <!-- Floating Badge 1: Real-time status -->
-                    <div class="absolute -top-3 -right-4 px-3 py-1 bg-white rounded-full border border-slate-200/90 shadow-md flex items-center gap-1.5 text-[11px] font-bold text-slate-700">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>Auto Invoice</span>
-                    </div>
-
-                    <!-- Floating Badge 2: Cash / DP -->
-                    <div class="absolute -bottom-3 -left-4 px-3 py-1 bg-[#0e3f32] rounded-full shadow-md text-[10px] font-bold text-white flex items-center gap-1.5">
-                        <svg class="w-3 h-3 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        <span>DP & Pelunasan</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Value Propositions -->
-            <div class="text-center space-y-2">
-                <h3 class="text-xl font-extrabold text-slate-900 tracking-tight">
-                    Digitalisasi Transaksi & Alur Produksi
-                </h3>
-                <p class="text-xs text-slate-500 leading-relaxed max-w-xs mx-auto">
-                    Tinggalkan pencatatan manual spreadsheet. Kelola nota pesanan, antrean produksi, dan status pembayaran pelanggan dengan rapi dan terukur.
-                </p>
-            </div>
+        <!-- Center: Clean Animated Illustration of Customer Consultation & Order Workflow -->
+        <div class="relative z-10 my-auto py-4 flex items-center justify-center">
+            <img src="{{ asset('images/Interview.svg') }}" 
+                 alt="Konsultasi & Layanan Lancar Barokah" 
+                 class="w-full max-w-sm h-auto object-contain select-none">
         </div>
 
-        <!-- Bottom Footer info -->
-        <div class="relative z-10 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-200/60 pt-4">
-            <span>Sistem Operasional Internal</span>
-            <span>Versi 2.5 &bull; Stabil</span>
+        <!-- Bottom: Clean Subtle Footer -->
+        <div class="relative z-10 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-200/60 pt-3">
+            <span>Sistem Operasional Workshop</span>
+            <span>Lancar Barokah</span>
         </div>
     </div>
 
@@ -82,35 +52,6 @@
                 </p>
             </div>
 
-            <!-- JETVIN Fast Demo Credential Selector -->
-            <div class="space-y-2 bg-slate-50/80 p-3.5 rounded-2xl border border-slate-100">
-                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                    <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                    <span>Klik untuk Masuk Cepat (Akun Demo):</span>
-                </span>
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" 
-                            wire:click="setDemoCredentials('admin')"
-                            class="p-2.5 text-left rounded-xl border transition-all duration-150 group {{ $username === 'admin' ? 'bg-white border-[#0e3f32] shadow-xs ring-1 ring-[#0e3f32]' : 'bg-white/70 border-slate-200 hover:border-slate-300 hover:bg-white' }}">
-                        <div class="flex items-center gap-1.5 mb-0.5">
-                            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                            <span class="text-xs font-bold text-slate-800 group-hover:text-[#0e3f32]">Admin</span>
-                        </div>
-                        <p class="text-[10px] text-slate-400">Akses Penuh</p>
-                    </button>
-
-                    <button type="button" 
-                            wire:click="setDemoCredentials('petugas')"
-                            class="p-2.5 text-left rounded-xl border transition-all duration-150 group {{ $username === 'petugas' ? 'bg-white border-[#0e3f32] shadow-xs ring-1 ring-[#0e3f32]' : 'bg-white/70 border-slate-200 hover:border-slate-300 hover:bg-white' }}">
-                        <div class="flex items-center gap-1.5 mb-0.5">
-                            <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                            <span class="text-xs font-bold text-slate-800 group-hover:text-[#0e3f32]">Petugas</span>
-                        </div>
-                        <p class="text-[10px] text-slate-400">Staf Produksi / Kasir</p>
-                    </button>
-                </div>
-            </div>
-
             <!-- Login Form -->
             <form wire:submit="login" class="space-y-4" x-data="{ showPassword: false }">
                 
@@ -127,7 +68,7 @@
                                type="text" 
                                id="username" 
                                required 
-                               placeholder="admin atau petugas"
+                               placeholder="Masukkan username"
                                class="w-full pl-10 pr-4 py-3 bg-white border {{ $errors->has('username') ? 'border-rose-500 bg-rose-50/20' : 'border-slate-200' }} rounded-xl text-slate-800 placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0e3f32] focus:border-transparent transition-all shadow-xs">
                     </div>
                     @error('username')

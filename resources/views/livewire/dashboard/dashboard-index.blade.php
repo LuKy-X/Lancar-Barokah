@@ -8,12 +8,9 @@
         <!-- Admin Header -->
         <div class="sm:flex sm:items-center sm:justify-between pb-1">
             <div>
-                <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded-lg bg-[#0e3f32] text-white text-[10px] font-black tracking-wider uppercase">Admin Mode</span>
-                    <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                        Dashboard Eksekutif & Bisnis
-                    </h1>
-                </div>
+                <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                    Dashboard Eksekutif & Bisnis
+                </h1>
                 <p class="text-xs text-slate-500 mt-1">
                     Ringkasan performa finansial, volume penjualan, utilisasi produksi, dan arus kas usaha Lancar Barokah.
                 </p>
@@ -21,7 +18,7 @@
             <div class="mt-3 sm:mt-0 flex items-center gap-2">
                 <a href="{{ route('transactions.create') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0e3f32] hover:bg-[#124b3c] text-white font-bold text-xs rounded-xl shadow-md shadow-[#0e3f32]/20 transition-all active:scale-98">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                    <span>+ Buat Order Baru</span>
+                    <span>Buat Order Baru</span>
                 </a>
                 <a href="{{ route('reports.index') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 shadow-2xs transition-colors">
                     <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
@@ -48,83 +45,171 @@
             </div>
         @endif
 
+        <!-- Live Workshop Production Pipeline Pulse -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <h3 class="text-xs font-black uppercase tracking-wider text-slate-900">Alur Kerja Produksi Bengkel Saat Ini</h3>
+                </div>
+                <a href="{{ route('production.board') }}" class="text-xs font-bold text-[#0e3f32] hover:underline flex items-center gap-1">
+                    <span>Buka Papan Kanban</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-3">
+                <!-- Cutting -->
+                <a href="{{ route('production.board') }}" class="p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100/90 border border-slate-200/90 transition-all flex flex-col justify-between group">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-600">1. Cutting</span>
+                        <div class="w-6 h-6 rounded-lg bg-slate-200/80 text-slate-700 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L12 12m0 0l2.879-2.879a3 3 0 114.242 4.242L12 12z"/></svg>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-xl font-extrabold text-slate-900 font-mono">{{ $stageCounts['cutting'] }}</span>
+                        <span class="text-xs text-slate-400 font-normal ml-1">Order</span>
+                    </div>
+                </a>
+
+                <!-- Jahit -->
+                <a href="{{ route('production.board') }}" class="p-3.5 rounded-xl bg-purple-50/60 hover:bg-purple-100/60 border border-purple-200/90 transition-all flex flex-col justify-between group">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-purple-800">2. Jahit</span>
+                        <div class="w-6 h-6 rounded-lg bg-purple-200/80 text-purple-800 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-xl font-extrabold text-purple-950 font-mono">{{ $stageCounts['jahit'] }}</span>
+                        <span class="text-xs text-purple-600 font-normal ml-1">Order</span>
+                    </div>
+                </a>
+
+                <!-- Printing (Sablon Hero) -->
+                <a href="{{ route('production.board') }}" class="p-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/70 border border-emerald-300 ring-2 ring-emerald-400/20 transition-all flex flex-col justify-between group shadow-2xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                            <span>3. Sablon</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+                        </span>
+                        <div class="w-6 h-6 rounded-lg bg-[#0e3f32] text-white flex items-center justify-center shadow-xs">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-xl font-extrabold text-[#0e3f32] font-mono">{{ $stageCounts['printing'] }}</span>
+                        <span class="text-xs text-emerald-800 font-semibold ml-1">Sedang Cetak</span>
+                    </div>
+                </a>
+
+                <!-- Packing -->
+                <a href="{{ route('production.board') }}" class="p-3.5 rounded-xl bg-amber-50/60 hover:bg-amber-100/60 border border-amber-200/90 transition-all flex flex-col justify-between group">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-amber-900">4. Packing</span>
+                        <div class="w-6 h-6 rounded-lg bg-amber-200/80 text-amber-800 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-xl font-extrabold text-amber-950 font-mono">{{ $stageCounts['packing'] }}</span>
+                        <span class="text-xs text-amber-700 font-normal ml-1">Order</span>
+                    </div>
+                </a>
+
+                <!-- Selesai -->
+                <a href="{{ route('production.board') }}" class="col-span-2 sm:col-span-1 p-3.5 rounded-xl bg-teal-50/60 hover:bg-teal-100/60 border border-teal-200/90 transition-all flex flex-col justify-between group">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-teal-900">5. Selesai</span>
+                        <div class="w-6 h-6 rounded-lg bg-teal-200/80 text-teal-900 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-xl font-extrabold text-teal-950 font-mono">{{ $stageCounts['selesai'] }}</span>
+                        <span class="text-xs text-teal-700 font-semibold ml-1">Siap Ambil</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
         <!-- Admin Financial Metric Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Card 1: Omzet Bulan Ini -->
-            <div class="bg-white p-4 sm:p-4.5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between group hover:border-[#0e3f32]/40 transition-colors">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between group hover:border-[#0e3f32]/40 transition-colors">
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Omzet Bulan Ini</span>
-                        <span class="px-2 py-0.5 rounded-full {{ $growthPercent >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700' }} text-[10px] font-bold">
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Omzet Bulan Ini</span>
+                        <span class="px-2.5 py-0.5 rounded-full {{ $growthPercent >= 0 ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800' }} text-xs font-bold">
                             {{ $growthPercent >= 0 ? '+' : '' }}{{ $growthPercent }}%
                         </span>
                     </div>
-                    <p class="text-xl font-black text-slate-900 mt-1.5 font-mono">
+                    <p class="text-2xl font-extrabold text-slate-900 mt-2 font-mono">
                         Rp {{ number_format($omzetBulanIni, 0, ',', '.') }}
                     </p>
                 </div>
-                <p class="text-xs text-slate-500 mt-2.5 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                <div class="text-xs text-slate-500 mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
                     <span>Omzet Hari Ini:</span>
-                    <strong class="text-slate-800 font-mono">Rp {{ number_format($omzetHariIni, 0, ',', '.') }}</strong>
-                </p>
+                    <strong class="text-slate-800 font-mono font-bold">Rp {{ number_format($omzetHariIni, 0, ',', '.') }}</strong>
+                </div>
             </div>
 
             <!-- Card 2: Total Kas Masuk -->
-            <div class="bg-white p-4 sm:p-4.5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between group hover:border-emerald-300 transition-colors">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between group hover:border-emerald-300 transition-colors">
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Kas Masuk</span>
-                        <span class="w-5 h-5 rounded-md bg-emerald-50 flex items-center justify-center">
-                            <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                        </span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Kas Masuk</span>
+                        <div class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </div>
                     </div>
-                    <p class="text-xl font-black text-emerald-700 mt-1.5 font-mono">
+                    <p class="text-2xl font-extrabold text-emerald-800 mt-2 font-mono">
                         Rp {{ number_format($kasBulanIni, 0, ',', '.') }}
                     </p>
                 </div>
-                <p class="text-xs text-slate-500 mt-2.5 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                <div class="text-xs text-slate-500 mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
                     <span>Kas Masuk Hari Ini:</span>
-                    <strong class="text-emerald-800 font-mono">Rp {{ number_format($kasHariIni, 0, ',', '.') }}</strong>
-                </p>
+                    <strong class="text-emerald-900 font-mono font-bold">Rp {{ number_format($kasHariIni, 0, ',', '.') }}</strong>
+                </div>
             </div>
 
             <!-- Card 3: Sisa Piutang Usaha -->
-            <div class="bg-white p-4 sm:p-4.5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between group hover:border-amber-300 transition-colors">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between group hover:border-rose-300 transition-colors">
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Sisa Piutang Usaha</span>
-                        <span class="w-5 h-5 rounded-md bg-rose-50 flex items-center justify-center">
-                            <svg class="w-3 h-3 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                        </span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Sisa Piutang Usaha</span>
+                        <div class="w-6 h-6 rounded-md bg-rose-50 text-rose-600 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        </div>
                     </div>
-                    <p class="text-xl font-black text-rose-600 mt-1.5 font-mono">
+                    <p class="text-2xl font-extrabold text-rose-600 mt-2 font-mono">
                         Rp {{ number_format($piutangBelumLunas, 0, ',', '.') }}
                     </p>
                 </div>
-                <p class="text-xs text-slate-500 mt-2.5 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                <div class="text-xs text-slate-500 mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
                     <span>Barang Siap Diambil:</span>
-                    <strong class="text-[#0e3f32]">{{ $readyToPickupCount }} Order</strong>
-                </p>
+                    <strong class="text-[#0e3f32] font-bold">{{ $readyToPickupCount }} Order</strong>
+                </div>
             </div>
 
-            <!-- Card 4: Antrean Produksi Aktif (High Impact Dark Card) -->
-            <div class="bg-[#0e3f32] p-4 sm:p-4.5 rounded-2xl text-white shadow-xl shadow-[#0e3f32]/25 flex flex-col justify-between relative overflow-hidden">
+            <!-- Card 4: Antrean Produksi Aktif -->
+            <div class="bg-[#0e3f32] p-5 rounded-2xl text-white shadow-xl shadow-[#0e3f32]/25 flex flex-col justify-between relative overflow-hidden">
                 <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-white/5 rounded-full pointer-events-none"></div>
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-emerald-200/80 uppercase tracking-wider">Antrean Produksi Aktif</span>
-                        <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center">
-                            <svg class="w-3 h-3 text-emerald-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        </span>
+                        <span class="text-xs font-semibold text-emerald-200 uppercase tracking-wider">Antrean Produksi Aktif</span>
+                        <div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
                     </div>
-                    <p class="text-2xl font-black mt-1.5 font-mono">
+                    <p class="text-3xl font-extrabold mt-2 font-mono">
                         {{ $inProductionCount }} <span class="text-xs font-normal text-emerald-200">Pesanan</span>
                     </p>
                 </div>
-                <div class="mt-2.5 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs text-emerald-100">
-                    <span>Pengerjaan Berjalan:</span>
-                    <span class="px-2 py-0.5 rounded-full bg-white/15 font-bold text-[10px] text-white">
-                        {{ $totalActiveProduction }} On-Progress
+                <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-emerald-100">
+                    <span>Sedang Dikerjakan:</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/20 font-bold text-xs text-white">
+                        {{ $totalActiveProduction }} Aktif
                     </span>
                 </div>
             </div>
@@ -348,12 +433,9 @@
         <!-- Petugas Header -->
         <div class="sm:flex sm:items-center sm:justify-between pb-1">
             <div>
-                <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded-lg bg-teal-800 text-white text-[10px] font-black tracking-wider uppercase">Petugas Operasional</span>
-                    <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                        Pusat Kerja Operasional & Kasir
-                    </h1>
-                </div>
+                <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                    Pusat Kerja Operasional & Kasir
+                </h1>
                 <p class="text-xs text-slate-500 mt-1">
                     Pantau antrean pesanan sablon, target deadline pengerjaan, dan kesiapan pengambilan barang pelanggan hari ini.
                 </p>
@@ -361,7 +443,7 @@
             <div class="mt-3 sm:mt-0 flex flex-wrap items-center gap-2">
                 <a href="{{ route('transactions.create') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0e3f32] hover:bg-[#124b3c] text-white font-bold text-xs rounded-xl shadow-md shadow-[#0e3f32]/20 transition-all active:scale-98">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                    <span>+ Buat Order Baru</span>
+                    <span>Buat Order Baru</span>
                 </a>
                 <a href="{{ route('production.board') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 shadow-2xs transition-colors">
                     <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
@@ -392,87 +474,175 @@
             </div>
         @endif
 
+        <!-- Live Workshop Production Pipeline Pulse for Staff -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <h3 class="text-xs font-black uppercase tracking-wider text-slate-900">Alur Kerja Produksi Bengkel Saat Ini</h3>
+                </div>
+                <a href="{{ route('production.board') }}" class="text-xs font-bold text-[#0e3f32] hover:underline flex items-center gap-1">
+                    <span>Buka Papan Kanban</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-3">
+                <!-- Cutting -->
+                <a href="{{ route('production.board') }}" class="p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100/90 border border-slate-200/90 transition-all flex flex-col justify-between group">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-600">1. Cutting</span>
+                        <div class="w-6 h-6 rounded-lg bg-slate-200/80 text-slate-700 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L12 12m0 0l2.879-2.879a3 3 0 114.242 4.242L12 12z"/></svg>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-xl font-extrabold text-slate-900 font-mono">{{ $stageCounts['cutting'] }}</span>
+                        <span class="text-xs text-slate-400 font-normal ml-1">Order</span>
+                    </div>
+                </a>
+
+                <!-- Jahit -->
+                <a href="{{ route('production.board') }}" class="p-3.5 rounded-xl bg-purple-50/60 hover:bg-purple-100/60 border border-purple-200/90 transition-all flex flex-col justify-between group">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-purple-800">2. Jahit</span>
+                        <div class="w-6 h-6 rounded-lg bg-purple-200/80 text-purple-800 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-xl font-extrabold text-purple-950 font-mono">{{ $stageCounts['jahit'] }}</span>
+                        <span class="text-xs text-purple-600 font-normal ml-1">Order</span>
+                    </div>
+                </a>
+
+                <!-- Printing (Sablon Hero) -->
+                <a href="{{ route('production.board') }}" class="p-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/70 border border-emerald-300 ring-2 ring-emerald-400/20 transition-all flex flex-col justify-between group shadow-2xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                            <span>3. Sablon</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+                        </span>
+                        <div class="w-6 h-6 rounded-lg bg-[#0e3f32] text-white flex items-center justify-center shadow-xs">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-xl font-extrabold text-[#0e3f32] font-mono">{{ $stageCounts['printing'] }}</span>
+                        <span class="text-xs text-emerald-800 font-semibold ml-1">Sedang Cetak</span>
+                    </div>
+                </a>
+
+                <!-- Packing -->
+                <a href="{{ route('production.board') }}" class="p-3.5 rounded-xl bg-amber-50/60 hover:bg-amber-100/60 border border-amber-200/90 transition-all flex flex-col justify-between group">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-amber-900">4. Packing</span>
+                        <div class="w-6 h-6 rounded-lg bg-amber-200/80 text-amber-800 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-xl font-extrabold text-amber-950 font-mono">{{ $stageCounts['packing'] }}</span>
+                        <span class="text-xs text-amber-700 font-normal ml-1">Order</span>
+                    </div>
+                </a>
+
+                <!-- Selesai -->
+                <a href="{{ route('production.board') }}" class="col-span-2 sm:col-span-1 p-3.5 rounded-xl bg-teal-50/60 hover:bg-teal-100/60 border border-teal-200/90 transition-all flex flex-col justify-between group">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-teal-900">5. Selesai</span>
+                        <div class="w-6 h-6 rounded-lg bg-teal-200/80 text-teal-900 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-xl font-extrabold text-teal-950 font-mono">{{ $stageCounts['selesai'] }}</span>
+                        <span class="text-xs text-teal-700 font-semibold ml-1">Siap Ambil</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
         <!-- Petugas Operational Metric Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Card 1: Order Masuk Hari Ini -->
-            <div class="bg-white p-4 sm:p-4.5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between group hover:border-[#0e3f32]/40 transition-colors">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between group hover:border-[#0e3f32]/40 transition-colors">
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Order Masuk Hari Ini</span>
-                        <span class="w-5 h-5 rounded-md bg-emerald-50 flex items-center justify-center">
-                            <svg class="w-3 h-3 text-[#0e3f32]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                        </span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Order Masuk Hari Ini</span>
+                        <div class="w-6 h-6 rounded-md bg-emerald-50 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5 text-[#0e3f32]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </div>
                     </div>
-                    <p class="text-2xl font-black text-slate-900 mt-1.5 font-mono">
-                        {{ $transaksiHariIniCount }} <span class="text-xs font-semibold text-slate-500">Pesanan</span>
+                    <p class="text-2xl font-extrabold text-slate-900 mt-2 font-mono">
+                        {{ $transaksiHariIniCount }} <span class="text-xs font-normal text-slate-500">Pesanan</span>
                     </p>
                 </div>
-                <p class="text-xs text-slate-500 mt-2.5 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                <div class="text-xs text-slate-500 mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
                     <span>Input Kasir:</span>
-                    <strong class="text-slate-800">Hari ini</strong>
-                </p>
+                    <strong class="text-slate-800 font-bold">Hari ini</strong>
+                </div>
             </div>
 
-            <!-- Card 2: Antrean Produksi Aktif (High Impact Dark Card) -->
-            <div class="bg-[#0e3f32] p-4 sm:p-4.5 rounded-2xl text-white shadow-xl shadow-[#0e3f32]/25 flex flex-col justify-between relative overflow-hidden">
+            <!-- Card 2: Antrean Produksi Aktif -->
+            <div class="bg-[#0e3f32] p-5 rounded-2xl text-white shadow-xl shadow-[#0e3f32]/25 flex flex-col justify-between relative overflow-hidden">
                 <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-white/5 rounded-full pointer-events-none"></div>
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-emerald-200/80 uppercase tracking-wider">Sedang Dikerjakan</span>
-                        <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center">
-                            <svg class="w-3 h-3 text-emerald-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        </span>
+                        <span class="text-xs font-semibold text-emerald-200 uppercase tracking-wider">Sedang Dikerjakan</span>
+                        <div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5 text-emerald-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
                     </div>
-                    <p class="text-2xl font-black mt-1.5 font-mono">
+                    <p class="text-3xl font-extrabold mt-2 font-mono">
                         {{ $inProductionCount }} <span class="text-xs font-normal text-emerald-200">Pesanan</span>
                     </p>
                 </div>
-                <div class="mt-2.5 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs text-emerald-100">
+                <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-emerald-100">
                     <span>On-Progress:</span>
-                    <span class="px-2 py-0.5 rounded-full bg-white/15 font-bold text-[10px] text-white">
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/20 font-bold text-xs text-white">
                         {{ $totalActiveProduction }} Antrean
                     </span>
                 </div>
             </div>
 
             <!-- Card 3: Deadline Mendesak -->
-            <div class="bg-white p-4 sm:p-4.5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between group hover:border-amber-300 transition-colors">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between group hover:border-amber-300 transition-colors">
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Deadline Mendesak (&le; 2 Hari)</span>
-                        <span class="w-5 h-5 rounded-md bg-amber-50 flex items-center justify-center">
-                            <svg class="w-3 h-3 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        </span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Deadline Mendesak (&le; 2 Hari)</span>
+                        <div class="w-6 h-6 rounded-md bg-amber-50 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
                     </div>
-                    <p class="text-2xl font-black text-amber-700 mt-1.5 font-mono">
-                        {{ $urgentOrdersCount }} <span class="text-xs font-semibold text-slate-500">Order</span>
+                    <p class="text-2xl font-extrabold text-amber-800 mt-2 font-mono">
+                        {{ $urgentOrdersCount }} <span class="text-xs font-normal text-slate-500">Order</span>
                     </p>
                 </div>
-                <p class="text-xs text-slate-500 mt-2.5 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                <div class="text-xs text-slate-500 mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
                     <span>Status:</span>
-                    <strong class="{{ $urgentOrdersCount > 0 ? 'text-amber-700' : 'text-emerald-700' }}">
+                    <strong class="{{ $urgentOrdersCount > 0 ? 'text-amber-800' : 'text-emerald-800' }} font-bold">
                         {{ $urgentOrdersCount > 0 ? 'Perlu Prioritas' : 'Terkendali' }}
                     </strong>
-                </p>
+                </div>
             </div>
 
             <!-- Card 4: Siap Diambil Pelanggan -->
-            <div class="bg-white p-4 sm:p-4.5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between group hover:border-emerald-300 transition-colors">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col justify-between group hover:border-emerald-300 transition-colors">
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Siap Diambil Pelanggan</span>
-                        <span class="w-5 h-5 rounded-md bg-emerald-50 flex items-center justify-center">
-                            <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                        </span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Siap Diambil Pelanggan</span>
+                        <div class="w-6 h-6 rounded-md bg-emerald-50 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        </div>
                     </div>
-                    <p class="text-2xl font-black text-emerald-700 mt-1.5 font-mono">
-                        {{ $readyToPickupCount }} <span class="text-xs font-semibold text-slate-500">Barang Jadi</span>
+                    <p class="text-2xl font-extrabold text-emerald-800 mt-2 font-mono">
+                        {{ $readyToPickupCount }} <span class="text-xs font-normal text-slate-500">Barang Jadi</span>
                     </p>
                 </div>
-                <p class="text-xs text-slate-500 mt-2.5 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-                    <span>Follow-up:</span>
-                    <strong class="text-emerald-800">Hubungi Pemesan</strong>
-                </p>
+                <div class="text-xs text-slate-500 mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
+                    <span>Siap Serah Terima:</span>
+                    <strong class="text-[#0e3f32] font-bold">Di Toko</strong>
+                </div>
             </div>
         </div>
 
@@ -642,8 +812,9 @@
                                 @if($rItem->status_pembayaran === 'lunas')
                                     <button type="button" 
                                             wire:click="markAsPickedUp({{ $rItem->id }})" 
-                                            class="px-2.5 py-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[10px] rounded-lg transition-colors cursor-pointer">
-                                        ✓ Serahkan Barang
+                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-lg transition-colors cursor-pointer">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Serahkan Barang</span>
                                     </button>
                                 @else
                                     <a href="{{ route('transactions.detail', $rItem) }}" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10px] rounded-lg transition-colors">
@@ -682,14 +853,14 @@
         <div class="overflow-x-auto rounded-xl border border-slate-200/80">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="bg-[#18222c] text-white text-[10px] font-extrabold uppercase tracking-wider">
-                        <th class="py-2.5 px-3 rounded-tl-xl">Nomor Invoice & Tanggal</th>
-                        <th class="py-2.5 px-3">Pelanggan</th>
-                        <th class="py-2.5 px-3">Rincian Order</th>
-                        <th class="py-2.5 px-3 text-right">Total Tagihan</th>
-                        <th class="py-2.5 px-3 text-center">Status Pembayaran</th>
-                        <th class="py-2.5 px-3 text-center">Status Produksi</th>
-                        <th class="py-2.5 px-3 text-right rounded-tr-xl">Aksi</th>
+                    <tr class="bg-[#0e3f32] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                        <th class="py-3 px-3 rounded-tl-xl">Nomor Invoice & Tanggal</th>
+                        <th class="py-3 px-3">Pelanggan</th>
+                        <th class="py-3 px-3">Rincian Order</th>
+                        <th class="py-3 px-3 text-right">Total Tagihan</th>
+                        <th class="py-3 px-3 text-center">Status Pembayaran</th>
+                        <th class="py-3 px-3 text-center">Status Produksi</th>
+                        <th class="py-3 px-3 text-right rounded-tr-xl">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-xs text-slate-700">

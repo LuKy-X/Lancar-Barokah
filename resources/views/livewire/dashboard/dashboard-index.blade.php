@@ -266,41 +266,156 @@
             </div>
 
             <!-- 7-Day Activity Chart (7 cols) -->
-            <div class="lg:col-span-7 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
+            <div class="lg:col-span-7 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between gap-4">
+                <div class="flex flex-wrap items-start justify-between gap-2">
                     <div>
                         <h3 class="text-sm font-extrabold text-slate-900 tracking-tight">Tren Transaksi 7 Hari Terakhir</h3>
-                        <p class="text-[11px] text-slate-400">Aktivitas nilai order transaksi harian sablon</p>
+                        <p class="text-[11px] text-slate-400">Nilai order harian ({{ $rangeLabel }})</p>
                     </div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
-                        Minggu Ini
-                    </span>
-                </div>
-
-                <div class="h-40 flex items-end justify-between gap-2.5 pt-4 pb-1 px-1">
-                    @foreach($activityDays as $day)
-                        @php
-                            $heightPercent = $maxDayVal > 0 ? max(8, round(($day['amount'] / $maxDayVal) * 100)) : 8;
-                        @endphp
-                        <div class="flex-1 flex flex-col items-center gap-1.5 group h-full justify-end">
-                            <div class="relative w-full flex justify-center">
-                                <div class="absolute -top-9 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-[10px] font-mono py-0.5 px-2 rounded-lg pointer-events-none whitespace-nowrap z-20 shadow-md">
-                                    Rp {{ number_format($day['amount'], 0, ',', '.') }} ({{ $day['count'] }} order)
-                                </div>
-                                <div class="w-7 sm:w-8 rounded-t-lg bg-[#0e3f32] group-hover:bg-[#124b3c] transition-all duration-300" style="height: {{ $heightPercent }}%"></div>
-                            </div>
-                            <span class="text-[10px] font-bold text-slate-600 uppercase">{{ $day['day'] }}</span>
-                            <span class="text-[9px] text-slate-400 font-mono -mt-1">{{ $day['date'] }}</span>
+                    <div class="flex items-center gap-2">
+                        <div class="px-2.5 py-1 rounded-xl bg-emerald-50/80 border border-emerald-200/70 text-right">
+                            <span class="block text-[9px] font-bold uppercase tracking-wider text-emerald-700">Total 7 Hari</span>
+                            <span class="text-xs font-extrabold font-mono text-[#0e3f32]">
+                                Rp {{ number_format($total7Days, 0, ',', '.') }}
+                                <span class="text-[10px] font-semibold text-emerald-700/80">({{ $totalOrders7Days }} order)</span>
+                            </span>
                         </div>
-                    @endforeach
+                    </div>
                 </div>
 
-                <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                    <span>Puncak: <strong class="text-slate-800 font-mono">Rp {{ number_format($maxDayVal, 0, ',', '.') }}</strong></span>
-                    <span class="flex items-center gap-1.5">
-                        <span class="w-2.5 h-2.5 rounded bg-[#0e3f32]"></span>
-                        <span>Nilai Order (Rp)</span>
-                    </span>
+                <!-- Annotated Vertical Column Chart with Y-Axis, Gridlines & Average Reference -->
+                <div x-data="{ activeIdx: null }" class="pt-5 pb-1">
+                    <div class="flex items-stretch gap-2.5">
+                        <!-- Y-Axis Labels -->
+                        <div class="w-11 shrink-0 relative h-44 select-none" aria-hidden="true">
+                            @foreach($yTicks as $tick)
+                                <span class="absolute right-0 translate-y-1/2 text-[10px] font-mono font-medium text-slate-400 leading-none"
+                                      style="bottom: {{ $tick['pct'] }}%;">
+                                    {{ $tick['label'] }}
+                                </span>
+                            @endforeach
+                        </div>
+
+                        <!-- Plot Area -->
+                        <div class="relative flex-1 h-44">
+                            <!-- Horizontal Gridlines -->
+                            @foreach($yTicks as $tick)
+                                <div class="absolute inset-x-0 pointer-events-none {{ $tick['pct'] === 0 ? 'border-t border-slate-300' : 'border-t border-dashed border-slate-200/80' }}"
+                                     style="bottom: {{ $tick['pct'] }}%;"></div>
+                            @endforeach
+
+                            <!-- 7-Day Average Reference Line -->
+                            @if($avgLinePercent > 0)
+                                <div class="absolute inset-x-0 border-t-2 border-dotted border-amber-400/90 pointer-events-none z-10"
+                                     style="bottom: {{ $avgLinePercent }}%;"></div>
+                            @endif
+
+                            <!-- 7 Daily Columns -->
+                            <div class="relative z-20 h-full grid grid-cols-7 gap-1.5 sm:gap-3 px-1 sm:px-2">
+                                @foreach($activityDays as $idx => $day)
+                                    @php
+                                        $tooltipAlign = match (true) {
+                                            $idx === 0 => 'left-0',
+                                            $idx === 6 => 'right-0',
+                                            default => 'left-1/2 -translate-x-1/2',
+                                        };
+                                        $barColorClass = match (true) {
+                                            $day['amount'] <= 0 => 'bg-slate-200',
+                                            $day['is_peak'] => 'bg-[#0d7a60] group-hover:bg-[#0e3f32] shadow-sm shadow-emerald-900/15',
+                                            default => 'bg-[#0e3f32]/85 group-hover:bg-[#0e3f32]',
+                                        };
+                                    @endphp
+                                    <div class="relative h-full flex justify-center group cursor-pointer focus:outline-none"
+                                         tabindex="0"
+                                         role="img"
+                                         aria-label="{{ $day['full_date'] }}: Rp {{ number_format($day['amount'], 0, ',', '.') }} dari {{ $day['count'] }} order"
+                                         @mouseenter="activeIdx = {{ $idx }}"
+                                         @mouseleave="activeIdx = null"
+                                         @focus="activeIdx = {{ $idx }}"
+                                         @blur="activeIdx = null">
+
+                                        <!-- Hover Column Highlight Backdrop -->
+                                        <div class="absolute inset-y-0 inset-x-0.5 sm:inset-x-1 rounded-lg bg-slate-100/70 opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity pointer-events-none"></div>
+
+                                        <!-- Interactive Tooltip -->
+                                        <div x-show="activeIdx === {{ $idx }}"
+                                             x-transition.opacity.duration.150ms
+                                             style="display: none;"
+                                             class="absolute -top-8 {{ $tooltipAlign }} bg-slate-900 text-white text-[10px] py-1 px-2.5 rounded-lg pointer-events-none whitespace-nowrap z-30 shadow-lg flex items-center gap-1.5">
+                                            <span class="font-semibold text-slate-300">{{ $day['full_date'] }}:</span>
+                                            <span class="font-mono font-bold text-white">Rp {{ number_format($day['amount'], 0, ',', '.') }}</span>
+                                            <span class="text-emerald-300 font-semibold">({{ $day['count'] }} order)</span>
+                                        </div>
+
+                                        <!-- Direct Value Label Above Bar -->
+                                        <span class="absolute bottom-0 mb-1 text-[10px] font-mono font-bold whitespace-nowrap pointer-events-none transition-colors {{ $day['amount'] > 0 ? ($day['is_peak'] ? 'text-[#0d7a60]' : 'text-slate-600 group-hover:text-slate-900') : 'text-slate-300' }}"
+                                              style="bottom: {{ $day['height_pct'] }}%;">
+                                            {{ $day['short_amount'] }}
+                                        </span>
+
+                                        <!-- Proportional Bar (Exact 0 Baseline) -->
+                                        @if($day['amount'] > 0)
+                                            <div class="absolute bottom-0 w-7 sm:w-9 rounded-t-lg transition-all duration-300 {{ $barColorClass }}"
+                                                 style="height: {{ $day['height_pct'] }}%;"></div>
+                                        @else
+                                            <div class="absolute bottom-0 w-7 sm:w-9 h-[3px] rounded-t bg-slate-200"></div>
+                                        @endif
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- X-Axis Labels Row -->
+                    <div class="flex items-start gap-2.5 mt-2">
+                        <div class="w-11 shrink-0 text-right pr-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                            Hari
+                        </div>
+                        <div class="flex-1 grid grid-cols-7 gap-1.5 sm:gap-3 px-1 sm:px-2">
+                            @foreach($activityDays as $day)
+                                <div class="flex flex-col items-center text-center leading-tight">
+                                    <span class="text-[10px] font-extrabold uppercase {{ $day['is_today'] ? 'text-[#0e3f32]' : 'text-slate-700' }}">
+                                        {{ $day['day'] }}
+                                    </span>
+                                    <span class="text-[9px] text-slate-400 font-mono mt-0.5">{{ $day['date'] }}</span>
+                                    <span class="text-[9px] font-semibold mt-0.5 {{ $day['count'] > 0 ? 'text-slate-500' : 'text-slate-300' }}">
+                                        {{ $day['count'] }} ord
+                                    </span>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Footer & Legend -->
+                <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <span>
+                            Puncak:
+                            <strong class="text-slate-800 font-mono">Rp {{ number_format($maxDayVal, 0, ',', '.') }}</strong>
+                            @if($peakDayLabel !== '')
+                                <span class="text-slate-400">({{ $peakDayLabel }})</span>
+                            @endif
+                        </span>
+                        <span>
+                            Rata-rata:
+                            <strong class="text-slate-800 font-mono">Rp {{ number_format($avg7Days, 0, ',', '.') }}</strong>/hari
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-3 text-[10px] font-semibold text-slate-600">
+                        <span class="inline-flex items-center gap-1">
+                            <span class="w-2.5 h-2.5 rounded-xs bg-[#0e3f32]/85"></span>
+                            <span>Harian</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1">
+                            <span class="w-2.5 h-2.5 rounded-xs bg-[#0d7a60]"></span>
+                            <span>Puncak</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1">
+                            <span class="w-3 border-t-2 border-dotted border-amber-400"></span>
+                            <span>Rata-rata</span>
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>

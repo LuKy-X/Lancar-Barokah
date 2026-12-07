@@ -107,21 +107,7 @@ class DashboardIndex extends Component
             $piutangBelumLunas = max(0, $totalTagihanUnpaid - $totalBayarUnpaid);
 
             // 7-Day Order Volume Activity Bar Chart Data
-            $activityDays = [];
-            $maxDayVal = 1;
-            for ($i = 6; $i >= 0; $i--) {
-                $date = Carbon::today()->subDays($i);
-                $daySum = (float) Transaction::whereDate('tanggal_transaksi', $date)->sum('total_tagihan');
-                if ($daySum > $maxDayVal) {
-                    $maxDayVal = $daySum;
-                }
-                $activityDays[] = [
-                    'day' => $date->translatedFormat('D'),
-                    'date' => $date->format('d/m'),
-                    'amount' => $daySum,
-                    'count' => Transaction::whereDate('tanggal_transaksi', $date)->count(),
-                ];
-            }
+            $sevenDayStats = $this->buildSevenDayActivity($today);
 
             // Payment method breakdown (Cash vs Transfer vs QRIS) for this month
             $paymentMethodBreakdown = [
@@ -138,7 +124,7 @@ class DashboardIndex extends Component
                 ->take(5)
                 ->get();
 
-            $adminData = [
+            $adminData = array_merge([
                 'omzetBulanIni' => $omzetBulanIni,
                 'omzetBulanLalu' => $omzetBulanLalu,
                 'omzetHariIni' => $omzetHariIni,
@@ -146,11 +132,9 @@ class DashboardIndex extends Component
                 'kasBulanIni' => $kasBulanIni,
                 'kasHariIni' => $kasHariIni,
                 'piutangBelumLunas' => $piutangBelumLunas,
-                'activityDays' => $activityDays,
-                'maxDayVal' => $maxDayVal,
                 'paymentMethodBreakdown' => $paymentMethodBreakdown,
                 'topProducts' => $topProducts,
-            ];
+            ], $sevenDayStats);
         }
 
         return view('livewire.dashboard.dashboard-index', array_merge([
@@ -166,5 +150,143 @@ class DashboardIndex extends Component
             'readyToPickupOrders' => $readyToPickupOrders,
             'recentTransactions' => $recentTransactions,
         ], $adminData));
+    }
+
+    /**
+     * Build 7-day transaction trend chart metrics, Y-axis scale, and daily entries.
+     *
+     * @return array<string, mixed>
+     */
+    private function buildSevenDayActivity(Carbon $today): array
+    {
+        $startDate = $today->copy()->subDays(6);
+
+        $grouped = Transaction::query()
+            ->whereDate('tanggal_transaksi', '>=', $startDate->toDateString())
+            ->whereDate('tanggal_transaksi', '<=', $today->toDateString())
+            ->get(['tanggal_transaksi', 'total_tagihan'])
+            ->groupBy(fn (Transaction $tx): string => Carbon::parse($tx->tanggal_transaksi)->toDateString());
+
+        $rawDays = [];
+        $maxDayVal = 0.0;
+        $total7Days = 0.0;
+        $totalOrders7Days = 0;
+
+        for ($i = 6; $i >= 0; $i--) {
+            $date = $today->copy()->subDays($i);
+            $dateKey = $date->toDateString();
+            $dayTransactions = $grouped->get($dateKey, collect());
+
+            $daySum = (float) $dayTransactions->sum('total_tagihan');
+            $dayCount = $dayTransactions->count();
+
+            if ($daySum > $maxDayVal) {
+                $maxDayVal = $daySum;
+            }
+
+            $total7Days += $daySum;
+            $totalOrders7Days += $dayCount;
+
+            $rawDays[] = [
+                'day' => $date->translatedFormat('D'),
+                'date' => $date->format('d/m'),
+                'full_date' => $date->translatedFormat('d M Y'),
+                'amount' => $daySum,
+                'short_amount' => $this->formatCompactRupiah($daySum),
+                'count' => $dayCount,
+                'is_today' => $i === 0,
+            ];
+        }
+
+        $chartCeiling = $this->computeNiceCeiling($maxDayVal);
+        $avg7Days = $total7Days / 7;
+        $avgLinePercent = $avg7Days > 0
+            ? min(100.0, round(($avg7Days / $chartCeiling) * 100, 1))
+            : 0.0;
+
+        $peakDayLabel = '';
+        $activityDays = array_map(function (array $day) use ($chartCeiling, $maxDayVal, &$peakDayLabel): array {
+            $isPeak = $maxDayVal > 0 && $day['amount'] === $maxDayVal;
+            if ($isPeak) {
+                $peakDayLabel = strtoupper($day['day']).' ('.$day['date'].')';
+            }
+
+            $day['is_peak'] = $isPeak;
+            $day['height_pct'] = $day['amount'] > 0
+                ? round(($day['amount'] / $chartCeiling) * 100, 1)
+                : 0.0;
+
+            return $day;
+        }, $rawDays);
+
+        $yTicks = [];
+        foreach ([100, 75, 50, 25, 0] as $pct) {
+            $tickVal = ($chartCeiling * $pct) / 100;
+            $yTicks[] = [
+                'pct' => $pct,
+                'label' => $pct === 0 ? '0' : $this->formatCompactRupiah($tickVal),
+            ];
+        }
+
+        return [
+            'activityDays' => $activityDays,
+            'maxDayVal' => $maxDayVal,
+            'chartCeiling' => $chartCeiling,
+            'yTicks' => $yTicks,
+            'total7Days' => $total7Days,
+            'avg7Days' => $avg7Days,
+            'avgLinePercent' => $avgLinePercent,
+            'totalOrders7Days' => $totalOrders7Days,
+            'peakDayLabel' => $peakDayLabel,
+            'rangeLabel' => $startDate->translatedFormat('d M').' – '.$today->translatedFormat('d M Y'),
+        ];
+    }
+
+    /**
+     * Compute a clean Y-axis upper bound divisible neatly into 4 grid intervals.
+     */
+    private function computeNiceCeiling(float $maxVal): float
+    {
+        if ($maxVal <= 0) {
+            return 1000000.0;
+        }
+
+        $magnitude = pow(10, floor(log10($maxVal)));
+        $normalized = $maxVal / $magnitude;
+
+        $factor = match (true) {
+            $normalized <= 1.0 => 1.0,
+            $normalized <= 2.0 => 2.0,
+            $normalized <= 4.0 => 4.0,
+            $normalized <= 6.0 => 6.0,
+            $normalized <= 8.0 => 8.0,
+            default => 10.0,
+        };
+
+        return $factor * $magnitude;
+    }
+
+    /**
+     * Format Rupiah values compactly for chart axis ticks and direct bar labels.
+     */
+    private function formatCompactRupiah(float $amount): string
+    {
+        if ($amount <= 0) {
+            return '0';
+        }
+
+        if ($amount >= 1000000000) {
+            return rtrim(rtrim(number_format($amount / 1000000000, 1, ',', '.'), '0'), ',').'M';
+        }
+
+        if ($amount >= 1000000) {
+            return rtrim(rtrim(number_format($amount / 1000000, 1, ',', '.'), '0'), ',').'jt';
+        }
+
+        if ($amount >= 1000) {
+            return number_format($amount / 1000, 0, ',', '.').'rb';
+        }
+
+        return number_format($amount, 0, ',', '.');
     }
 }

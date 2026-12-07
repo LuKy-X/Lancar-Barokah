@@ -140,4 +140,46 @@ class DashboardRoleTest extends TestCase
         $this->transaction->refresh();
         $this->assertEquals('diambil', $this->transaction->status_pengambilan);
     }
+
+    public function test_admin_sees_seven_day_trend_chart_with_proportional_bars_and_metrics(): void
+    {
+        Transaction::create([
+            'invoice_no' => 'INV-2026-0002',
+            'customer_id' => $this->customer->id,
+            'user_id' => $this->admin->id,
+            'tanggal_transaksi' => Carbon::today()->subDays(2),
+            'deadline' => Carbon::today()->addDays(4),
+            'status_produksi' => 'printing',
+            'status_pembayaran' => 'dp',
+            'status_pengambilan' => 'belum_diambil',
+            'subtotal' => 1500000,
+            'biaya_pengiriman' => 0,
+            'diskon' => 0,
+            'total_tagihan' => 1500000,
+            'tahapan_produksi' => ['cutting', 'jahit', 'printing'],
+        ]);
+
+        Livewire::actingAs($this->admin)
+            ->test(DashboardIndex::class)
+            ->assertSee('Tren Transaksi 7 Hari Terakhir')
+            ->assertSee('Rp 2.000.000')
+            ->assertSee('Rp 1.500.000')
+            ->assertSee('2jt')
+            ->assertSee('1,5jt')
+            ->assertSee('height: 75%;', false)
+            ->assertSee('height: 25%;', false);
+    }
+
+    public function test_seven_day_trend_chart_shows_zero_peak_when_no_transactions_exist(): void
+    {
+        $this->transaction->details()->delete();
+        $this->transaction->delete();
+
+        Livewire::actingAs($this->admin)
+            ->test(DashboardIndex::class)
+            ->assertSee('Tren Transaksi 7 Hari Terakhir')
+            ->assertSee('Rp 0')
+            ->assertDontSee('Rp 1<', false)
+            ->assertDontSee('height: 8%', false);
+    }
 }

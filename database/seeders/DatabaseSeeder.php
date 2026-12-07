@@ -17,9 +17,6 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             UnitSeeder::class,
             PaymentMethodSeeder::class,
-            CustomerSeeder::class,
-            ProductSeeder::class,
-            TransactionSeeder::class,
         ]);
     }
 }
